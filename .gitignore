@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+.pytest_cache/
+*.egg-info/
+
+# LaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.pdf
+*.synctex.gz
+*.spl
+# Mantener PDFs finales en docs si se desea, pero usualmente se ignoran si se pueden generar
+# En este proyecto el usuario parece querer mantener los PDFs finales, así que seré selectivo
+
+# OS
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+_ul
+tree_output.txt
+tree_output_root.txt

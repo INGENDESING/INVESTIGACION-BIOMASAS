@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DML CYBERPUNK CALCULATOR // BIOMASS COMBUSTION SYSTEM</title>
+
+    <!-- Plotly.js para gráficos -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Cyberpunk Revolution CSS -->
+    <link rel="stylesheet" href="css/cyberpunk-revolution.css">
+
+    <!-- Google Fonts - Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="cyber-loading">
+        <div class="loading-text glitch-text" data-text="[INITIALIZING]">[INITIALIZING]</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Energy Particles Background -->
+    <div class="energy-particles" id="particlesContainer"></div>
+
+    <!-- Holographic Header -->
+    <header class="cyber-header">
+        <div class="container mx-auto">
+            <div class="floating-element" style="top: 20px; right: 50px;">
+                <div class="neon-glow-cyan">
+                    <i class="fas fa-microchip fa-3x"></i>
+                </div>
+            </div>
+            <h1 class="cyber-title" style="font-family: 'Orbitron', monospace;">
+                DML CYBERPUNK CALCULATOR
+            </h1>
+            <p class="neon-glow-cyan" style="font-size: 1.2rem; margin-top: 1rem;">
+                &gt; BIOMASS COMBUSTION SYSTEM v2.0.24 [ONLINE]
+            </p>
+        </div>
+    </header>
+
+    <!-- Revolutionary Navigation -->
+    <nav class="cyber-nav">
+        <button class="cyber-nav-item active" onclick="showCyberSection('input')">
+            <i class="fas fa-terminal"></i> INPUT DATA
+        </button>
+        <button class="cyber-nav-item" onclick="showCyberSection('process')">
+            <i class="fas fa-fire-alt"></i> PROCESS
+        </button>
+        <button class="cyber-nav-item" onclick="showCyberSection('results')">
+            <i class="fas fa-chart-line"></i> RESULTS
+        </button>
+        <button class="cyber-nav-item" onclick="showCyberSection('matrix')">
+            <i class="fas fa-cube"></i> MATRIX
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Input Section -->
+        <section id="inputSection" class="cyber-section">
+            <div class="cyber-card">
+                <h2 class="neon-glow-pink glitch-text" data-text="[DATA INPUT MATRIX]">
+                    [DATA INPUT MATRIX]
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    <!-- Project Configuration -->
+                    <div class="cyber-card holographic">
+                        <h3 class="neon-glow-cyan mb-4">
+                            &gt; PROJECT CONFIGURATION
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="neon-glow-purple">PROJECT_ID</label>
+                                <input type="text" id="projectId" class="cyber-input" value="BIO-NEO-2024">
+                            </div>
+                            <div>
+                                <label class="neon-glow-purple">ANALYST_NODE</label>
+                                <input type="text" id="analyst" class="cyber-input" placeholder="[ENTER_NAME]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biomass Parameters -->
+                    <div class="cyber-card holographic">
+                        <h3 class="neon-glow-cyan mb-4">
+                            &gt; BIOMASS PARAMETERS
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="neon-glow-purple">BIOMASS_TYPE</label>
+                                <select class="cyber-input">
+                                    <option>CAÑA_BAGAZO_V2</option>
+                                    <option>WOOD_NEO</option>
+                                    <option>RICE_HUSK_TECH</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="neon-glow-purple">FLOW_RATE (kg/h)</label>
+                                <input type="number" id="flowRate" class="cyber-input" value="1500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Conditions -->
+                    <div class="cyber-card holographic">
+                        <h3 class="neon-glow-cyan mb-4">
+                            &gt; ENVIRONMENTAL MATRIX
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="neon-glow-purple">ALTITUDE (m)</label>
+                                <input type="number" id="altitude" class="cyber-input" value="2640">
+                            </div>
+                            <div>
+                                <label class="neon-glow-purple">TEMPERATURE (°C)</label>
+                                <input type="number" id="temperature" class="cyber-input" value="15">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operation Parameters -->
+                    <div class="cyber-card holographic">
+                        <h3 class="neon-glow-cyan mb-4">
+                            &gt; OPERATION PARAMETERS
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="neon-glow-purple">FURNACE_EFF (%)</label>
+                                <input type="number" id="efficiency" class="cyber-input" value="90">
+                            </div>
+                            <div>
+                                <label class="neon-glow-purple">EXCESS_AIR (%)</label>
+                                <input type="number" id="excessAir" class="cyber-input" value="30">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-center space-x-8 mt-12">
+                    <button class="cyber-button" onclick="executeCalculation()">
+                        <i class="fas fa-play"></i> EXECUTE
+                    </button>
+                    <button class="cyber-button" style="border-color: var(--neon-purple); color: var(--neon-purple);" onclick="resetSystem()">
+                        <i class="fas fa-redo"></i> RESET
+                    </button>
+                    <button class="cyber-button" style="border-color: var(--neon-green); color: var(--neon-green);" onclick="loadDefaults()">
+                        <i class="fas fa-save"></i> DEFAULTS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Visualization -->
+        <section id="processSection" class="cyber-section hidden">
+            <div class="cyber-card">
+                <h2 class="neon-glow-pink glitch-text" data-text="[PROCESS VISUALIZATION]">
+                    [PROCESS VISUALIZATION]
+                </h2>
+
+                <div class="relative mt-8" style="height: 600px;">
+                    <!-- 3D Process Canvas -->
+                    <canvas id="processCanvas" class="w-full h-full cyber-card"></canvas>
+
+                    <!-- Real-time Data Overlay -->
+                    <div class="absolute top-4 right-4 cyber-display" style="width: 250px;">
+                        <div class="neon-glow-cyan mb-2">SYSTEM_STATUS</div>
+                        <div class="space-y-2">
+                            <div>FURNACE_TEMP: <span class="neon-glow-orange">--°C</span></div>
+                            <div>OUTLET_TEMP: <span class="neon-glow-orange">--°C</span></div>
+                            <div>FLOW_RATE: <span class="neon-glow-green">-- m³/s</span></div>
+                            <div>EFFICIENCY: <span class="neon-glow-green">--%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Display -->
+        <section id="resultsSection" class="cyber-section hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Main Results -->
+                <div class="cyber-card">
+                    <h3 class="neon-glow-pink mb-4">
+                        &gt; CORE_METRICS
+                    </h3>
+                    <div id="mainResults" class="space-y-4">
+                        <div class="cyber-display">
+                            <div class="text-gray-400">POWER_OUTPUT</div>
+                            <div class="cyber-value">-- MW</div>
+                        </div>
+                        <div class="cyber-display">
+                            <div class="text-gray-400">THERMAL_EFF</div>
+                            <div class="cyber-value">-- %</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gas Composition -->
+                <div class="cyber-card">
+                    <h3 class="neon-glow-cyan mb-4">
+                        &gt; GAS_MATRIX
+                    </h3>
+                    <div id="gasResults" class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>CO₂</span>
+                            <span class="neon-glow-green">--%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>O₂</span>
+                            <span class="neon-glow-green">--%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>N₂</span>
+                            <span class="neon-glow-green">--%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emissions -->
+                <div class="cyber-card">
+                    <h3 class="neon-glow-purple mb-4">
+                        &gt; EMISSIONS_LOG
+                    </h3>
+                    <div id="emissionResults" class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>NOx</span>
+                            <span class="neon-glow-yellow">-- mg/Nm³</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>SOx</span>
+                            <span class="neon-glow-yellow">-- mg/Nm³</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>CO</span>
+                            <span class="neon-glow-red">-- mg/Nm³</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Container -->
+            <div class="mt-8 cyber-card">
+                <h3 class="neon-glow-pink mb-6">
+                    &gt; VISUALIZATION_MATRIX
+                </h3>
+                <div id="temperatureChart" style="height: 500px;"></div>
+            </div>
+        </section>
+
+        <!-- Matrix View -->
+        <section id="matrixSection" class="cyber-section hidden">
+            <div class="cyber-card">
+                <h2 class="neon-glow-pink glitch-text" data-text="[DATA MATRIX]">
+                    [DATA MATRIX]
+                </h2>
+
+                <div class="mt-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- System Matrix -->
+                        <div class="cyber-display">
+                            <h3 class="neon-glow-cyan mb-4">SYSTEM_MATRIX</h3>
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b border-neon-purple">
+                                        <th class="pb-2">PARAMETER</th>
+                                        <th class="pb-2">VALUE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="systemMatrix">
+                                    <tr>
+                                        <td>STATUS</td>
+                                        <td class="neon-glow-green">[ONLINE]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Performance Matrix -->
+                        <div class="cyber-display">
+                            <h3 class="neon-glow-cyan mb-4">PERFORMANCE_METRICS</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span>CPU_LOAD</span>
+                                    <span class="neon-glow-yellow">--%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>MEMORY_USED</span>
+                                    <span class="neon-glow-yellow">-- MB</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>UPTIME</span>
+                                    <span class="neon-glow-green">--:--:--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Holographic Footer -->
+    <footer class="cyber-card mt-16">
+        <div class="text-center">
+            <div class="neon-glow-cyan mb-4">
+                DML CYBERPUNK SYSTEMS // 2024
+            </div>
+            <div class="text-gray-400">
+                &gt; ADVANCED BIOMASS COMBUSTION CALCULATOR [VERSION 2.0.24]
+            </div>
+            <div class="mt-4 space-x-8">
+                <span class="neon-glow-green">■ ONLINE</span>
+                <span class="neon-glow-yellow">■ PROCESSING</span>
+                <span class="neon-glow-pink">■ CONNECTED</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cyberpunk-systems.js"></script>
+    <!-- Update API endpoint to port 8001 -->
+    <script>
+        window.apiBase = 'http://localhost:8001/api';
+    </script>
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Cyberpunk System
+        document.addEventListener('DOMContentLoaded', function() {
+            initCyberpunkSystem();
+            createEnergyParticles();
+
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 2000);
+        });
+
+        // Navigation Functions
+        function showCyberSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.cyber-section').forEach(s => {
+                s.classList.add('hidden');
+            });
+
+            // Remove active from all nav items
+            document.querySelectorAll('.cyber-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(section + 'Section').classList.remove('hidden');
+
+            // Add active to clicked nav
+            event.target.closest('.cyber-nav-item').classList.add('active');
+
+            // Trigger animation
+            const sectionEl = document.getElementById(section + 'Section');
+            sectionEl.style.animation = 'slideInLeft 0.5s ease';
+        }
+
+        // Execute Calculation
+        function executeCalculation() {
+            const loader = document.createElement('div');
+            loader.className = 'cyber-loading';
+            loader.innerHTML = `
+                <div class="loading-text glitch-text" data-text="[CALCULATING]">[CALCULATING]</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            `;
+            document.body.appendChild(loader);
+
+            // Execute actual calculation
+            setTimeout(() => {
+                loader.remove();
+                showCyberSection('results');
+                // Update with actual results
+                updateResults();
+            }, 3000);
+        }
+
+        // Reset System
+        function resetSystem() {
+            if(confirm('[CONFIRM_RESET] // This will clear all data')) {
+                location.reload();
+            }
+        }
+
+        // Load Defaults
+        function loadDefaults() {
+            document.getElementById('projectId').value = 'BIO-NEO-2024';
+            document.getElementById('flowRate').value = '1500';
+            document.getElementById('altitude').value = '2640';
+            document.getElementById('temperature').value = '15';
+            document.getElementById('efficiency').value = '90';
+            document.getElementById('excessAir').value = '30';
+        }
+
+        // Create Energy Particles
+        function createEnergyParticles() {
+            const container = document.getElementById('particlesContainer');
+
+            for(let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+
+                // Random color
+                const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-purple)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Update Results with Animation
+        function updateResults() {
+            // Animate values
+            const values = document.querySelectorAll('.cyber-value');
+            values.forEach((val, index) => {
+                setTimeout(() => {
+                    val.style.animation = 'none';
+                    setTimeout(() => {
+                        val.style.animation = 'valueFlicker 3s infinite';
+                    }, 100);
+                }, index * 200);
+            });
+        }
+    </script>
+</body>
+</html>

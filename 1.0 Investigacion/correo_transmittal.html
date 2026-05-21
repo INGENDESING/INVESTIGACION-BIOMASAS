@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Transmittal - DML Ingenieros Consultores</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 15px;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        .email-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+        }
+        .header {
+            background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+            font-size: 14px;
+        }
+        .content {
+            padding: 25px 30px;
+        }
+        .greeting {
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .two-column {
+            display: flex;
+            gap: 25px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+        .document-info {
+            background-color: #FFF3E0;
+            border-left: 4px solid #FFA726;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .document-info h3 {
+            margin-top: 0;
+            color: #E65100;
+            font-size: 16px;
+        }
+        .transmittal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .transmittal-table th {
+            background: linear-gradient(135deg, #AB47BC 0%, #9C27B0 100%);
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+        .transmittal-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+            font-size: 12px;
+        }
+        .document-title {
+            font-weight: 600;
+            color: #6A1B9A;
+            font-size: 13px;
+        }
+        .document-subtitle {
+            color: #666;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background-color: #F8BBD0;
+            color: #880E4F;
+            border: 1px solid #F48FB1;
+        }
+        .page-count {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FF6F00;
+        }
+        .revision {
+            background-color: #E1BEE7;
+            color: #6A1B9A;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .content-summary {
+            background-color: #F3E5F5;
+            border: 1px solid #CE93D8;
+            border-radius: 6px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+        .content-summary h4 {
+            margin-top: 0;
+            color: #6A1B9A;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+        }
+        .content-summary .icon {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        .technical-specs {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border: 1px solid #A5D6A7;
+            border-radius: 6px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+        .technical-specs h4 {
+            color: #2E7D32;
+            margin: 0 0 12px 0;
+            font-size: 15px;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .spec-item {
+            text-align: center;
+            padding: 12px 8px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #A5D6A7;
+        }
+        .spec-number {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2E7D32;
+        }
+        .spec-label {
+            font-size: 10px;
+            color: #666;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        .purpose-section {
+            background-color: #FFF8E1;
+            border-left: 4px solid #FFC107;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .purpose-section h4 {
+            color: #F57C00;
+            margin-top: 0;
+            font-size: 15px;
+        }
+        .footer {
+            background-color: #F5F5F5;
+            color: #666;
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer p {
+            margin: 4px 0;
+            font-size: 12px;
+        }
+        .contact-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .signature {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+            font-style: italic;
+            color: #666;
+            font-size: 13px;
+        }
+        .small {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.4;
+        }
+        @media (max-width: 768px) {
+            .two-column {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .column {
+                min-width: unset;
+            }
+            .specs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .content {
+                padding: 15px;
+            }
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            .transmittal-table th,
+            .transmittal-table td {
+                padding: 8px 6px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>DOCUMENT TRANSMITTAL</h1>
+            <p>DML Ingenieros Consultores | Proyecto BIO-2025-001</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                <p><strong>Para:</strong> Ing. Gerardo Merchancano<br>
+                <strong>Cargo:</strong> Gerente General<br>
+                <strong>Empresa:</strong> DML Ingenieros Consultores<br>
+                <strong>Fecha:</strong> 4 de Diciembre, 2025</p>
+
+                <p>Estimado Ing. Merchancano,</p>
+
+                <p>Por medio de la presente, me dirijo a usted para hacer entrega formal del documento técnico finalizado conforme a los requerimientos del proyecto BIO-2025-001.</p>
+            </div>
+
+            <div class="two-column">
+                <div class="column">
+                    <!-- Document Information -->
+                    <div class="document-info">
+                        <h3>Documento entregado</h3>
+                        <p><strong>Título:</strong> Análisis Tecno-Económico de Biomasas Clave para Aplicaciones Bioenergéticas en Colombia</p>
+                        <p><strong>Código:</strong> DML-PR-STD-001 REV2</p>
+                        <p><strong>Cliente:</strong> Sector Energético Colombiano</p>
+                    </div>
+
+                    <!-- Technical Specifications -->
+                    <div class="technical-specs">
+                        <h4>Especificaciones Técnicas - Versión Final</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-number">12</div>
+                                <div class="spec-label">Tipos de Biomasa</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-number">5</div>
+                                <div class="spec-label">Tablas Optimizadas</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-number">200+</div>
+                                <div class="spec-label">Datos Validados</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-number">21</div>
+                                <div class="spec-label">Páginas</div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 12px; color: #2e7d32; font-size: 11px;"><strong>✅ Análisis integral completo con datos técnicos validados para soporte decisional</strong></p>
+                    </div>
+
+                    <!-- Purpose -->
+                    <div class="purpose-section">
+                        <h4>Propósito y Aplicación</h4>
+                        <p class="small">Este documento proporciona una base de datos tecno-económica integral para la toma de decisiones estratégicas en proyectos de bioenergía en Colombia.</p>
+                        <p class="small"><strong>Aplicaciones principales:</strong></p>
+                        <ul class="small">
+                            <li>Evaluación de viabilidad de proyectos bioenergéticos</li>
+                            <li>Análisis comparativo de tipos de biomasa</li>
+                            <li>Planificación de cadenas de suministro sostenibles</li>
+                            <li>Soporte técnico para decisiones de inversión</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="column">
+                    <!-- Transmittal Table -->
+                    <table class="transmittal-table">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Descripción</th>
+                                <th>Páginas</th>
+                                <th>Rev.</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="document-title">DML-PR-STD-001 REV2.pdf</div>
+                                    <div class="document-subtitle">Informe Técnico (Formato Publicación)</div>
+                                </td>
+                                <td class="small">
+                                    Documento técnico con análisis integral de biomasa<br>
+                                    <span class="small">Datos técnicos, análisis económico y viabilidad bioenergética</span>
+                                </td>
+                                <td class="page-count">21</td>
+                                <td><span class="revision">REV 2</span></td>
+                                <td><span class="status-badge">Final</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="document-title">DML-PR-STD-001 REV2.docx</div>
+                                    <div class="document-subtitle">Referencia (Formato Word)</div>
+                                </td>
+                                <td class="small">
+                                    Documento base de referencia original<br>
+                                    <span class="small">Análisis inicial y estructura de referencia</span>
+                                </td>
+                                <td class="page-count">-</td>
+                                <td><span class="revision">REV 2</span></td>
+                                <td><span class="status-badge">Referencia</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Content Updates Summary -->
+                    <div class="content-summary">
+                        <h4><span class="icon">&#128196;</span>Actualizaciones Principales</h4>
+                        <table class="transmittal-table">
+                            <thead>
+                                <tr>
+                                    <th>Componente</th>
+                                    <th>Actualización</th>
+                                    <th>Valor Decisional</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="small"><strong>Tabla 1</strong><br><span class="small">Datos Tecno-Económicos</span></td>
+                                    <td class="small">
+                                        Expansión de 6 a 12 tipos de biomasa<br>
+                                        <span class="small">Caña Brava, Cáñamo, Yarumo, Balso, Acacia</span>
+                                    </td>
+                                    <td class="small">
+                                        Base para selección de biomasa<br>
+                                        <span class="small">Evaluación económica inicial</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="small"><strong>Tabla 3</strong><br><span class="small">Análisis Elemental</span></td>
+                                    <td class="small">
+                                        Ampliación con composición química<br>
+                                        <span class="small">Datos de ceniza y elementos traza</span>
+                                    </td>
+                                    <td class="small">
+                                        Evaluación ambiental<br>
+                                        <span class="small">Estudios de emisiones</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="small"><strong>Base Datos</strong><br><span class="small">200+ Parámetros</span></td>
+                                    <td class="small">
+                                        Consolidación y validación<br>
+                                        <span class="small">Referencias verificadas</span>
+                                    </td>
+                                    <td class="small">
+                                        Soporte estratégico<br>
+                                        <span class="small">Planificación de proyectos</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="small"><strong>Resumen</strong><br><span class="small">Gerencial</span></td>
+                                    <td class="small">
+                                        Hallazgos clave y síntesis<br>
+                                        <span class="small">Implicaciones sectoriales</span>
+                                    </td>
+                                    <td class="small">
+                                        Visión integral<br>
+                                        <span class="small">Decisiones estratégicas</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing -->
+            <p>El documento se encuentra listo para su distribución final al cliente y ha sido elaborado siguiendo los más altos estándares de calidad técnica, precisión científica y excelencia en formato tipográfico establecidos por DML Ingenieros Consultores.</p>
+
+            <p>Quedo a su disposición para cualquier consulta o requerimiento adicional que considere pertinente.</p>
+
+            <!-- Signature -->
+            <div class="signature">
+                <p>Atentamente,<br>
+                <br>
+                <strong>Equipo Técnico de Documentación</strong><br>
+                <em>DML Ingenieros Consultores</em><br>
+                Proyecto: BIO-2025-001</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>DML Ingenieros Consultores</strong></p>
+            <p>Cali, Colombia | proyectos2@dmlsas.com</p>
+
+            <div class="contact-info">
+                <p><strong>Equipo del Proyecto:</strong></p>
+                <p>Ing. Gerardo Merchancano - Gerente General</p>
+                <p>Ing. Jonathan Arboleda - Especialista Técnico</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

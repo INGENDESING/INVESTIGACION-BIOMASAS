@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cálculo Energético de Biomasa - DML Ingenieros</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Professional Layout System -->
+    <link rel="stylesheet" href="css/professional-layout.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dml-green': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        'dml-blue': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- Header Profesional -->
+    <header class="app-header">
+        <div class="header-title">
+            <div class="header-logo">
+                <i class="fas fa-fire-flame-curved text-green-600 text-2xl"></i>
+            </div>
+            <div>
+                <h1>Sistema de Cálculo Energético</h1>
+                <p class="text-green-100 text-sm">Combustión de Biomasa - DML Ingenieros</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="text-white/80 hover:text-white transition-colors">
+                <i class="fas fa-question-circle text-xl"></i>
+            </button>
+            <button class="text-white/80 hover:text-white transition-colors">
+                <i class="fas fa-cog text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="app-container">
+        <div class="main-layout">
+            <!-- Sidebar - Panel de Entrada -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>
+                        <i class="fas fa-calculator"></i>
+                        Datos de Entrada
+                    </h2>
+                </div>
+
+                <!-- Tabs de Navegación -->
+                <div class="tabs-container">
+                    <nav class="tabs-navigation">
+                        <button class="tab-button active" onclick="showTab('project')">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Proyecto</span>
+                        </button>
+                        <button class="tab-button" onclick="showTab('ambiental')">
+                            <i class="fas fa-cloud"></i>
+                            <span>Ambiente</span>
+                        </button>
+                        <button class="tab-button" onclick="showTab('combustible')">
+                            <i class="fas fa-fire"></i>
+                            <span>Biomasa</span>
+                        </button>
+                        <button class="tab-button" onclick="showTab('operacion')">
+                            <i class="fas fa-cogs"></i>
+                            <span>Operación</span>
+                        </button>
+                    </nav>
+
+                    <!-- Contenido de los Tabs -->
+                    <div id="project-tab" class="tab-content active">
+                        <div class="form-section">
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Código del Proyecto</label>
+                                    <input type="text" id="projectCode" class="form-input" value="BIO-2024-001" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Analista</label>
+                                    <input type="text" id="analyst" class="form-input" placeholder="Nombre del analista" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ambiental-tab" class="tab-content">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-location-dot"></i>
+                                Condiciones Ambientales
+                            </h3>
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Ciudad</label>
+                                    <select id="city" class="form-input">
+                                        <option value="Bogotá">Bogotá (2640 m)</option>
+                                        <option value="Cali">Cali (1018 m)</option>
+                                        <option value="Medellín">Medellín (1475 m)</option>
+                                        <option value="Barranquilla">Barranquilla (30 m)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Altura (m)</label>
+                                    <input type="number" id="altitude" class="form-input" value="2640" min="0" max="4000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="combustible-tab" class="tab-content">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-leaf"></i>
+                                Propiedades de la Biomasa
+                            </h3>
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Tipo de Biomasa</label>
+                                    <select id="biomassType" class="form-input">
+                                        <option value="Bagazo de caña">Bagazo de Caña</option>
+                                        <option value="Madera">Madera</option>
+                                        <option value="Cascarilla de arroz">Cascarilla de Arroz</option>
+                                        <option value="Astillas">Astillas</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Flujo (kg/hora)</label>
+                                    <input type="number" id="flowRate" class="form-input" value="1500" min="0" step="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-atom"></i>
+                                Composición Elemental (Base Seca %)
+                            </h3>
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Carbono (C)</label>
+                                    <input type="number" id="carbon" class="form-input" value="50.29" min="0" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Hidrógeno (H)</label>
+                                    <input type="number" id="hydrogen" class="form-input" value="5.82" min="0" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Oxígeno (O)</label>
+                                    <input type="number" id="oxygen" class="form-input" value="42.94" min="0" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Humedad (%)</label>
+                                    <input type="number" id="moisture" class="form-input" value="35.09" min="0" max="60">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="operacion-tab" class="tab-content">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-sliders"></i>
+                                Parámetros de Operación
+                            </h3>
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Eficiencia del Horno (%)</label>
+                                    <input type="number" id="furnaceEfficiency" class="form-input" value="90" min="10" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Aire en Exceso (%)</label>
+                                    <input type="number" id="excessAir" class="form-input" value="30" min="0" max="300">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Diámetro Ducto (pulg)</label>
+                                    <input type="number" id="ductDiameter" class="form-input" value="30" min="1" max="120">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">PCI (kJ/kg)</label>
+                                    <input type="number" id="reportedPCI" class="form-input" value="11367" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="button-group">
+                    <button class="button button-primary" onclick="calculate()">
+                        <i class="fas fa-calculator"></i>
+                        Calcular
+                    </button>
+                    <button class="button button-secondary" onclick="resetForm()">
+                        <i class="fas fa-undo"></i>
+                        Limpiar
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area - Resultados -->
+            <main class="content-area">
+                <!-- Estado de Cálculo -->
+                <div id="calculationStatus" class="hidden">
+                    <div class="result-card">
+                        <div class="flex items-center gap-4">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+                            <div>
+                                <p class="font-semibold">Realizando cálculos...</p>
+                                <p class="text-sm text-gray-600">Procesando parámetros termodinámicos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Resultados Principales -->
+                <div id="resultsContainer" class="hidden fade-in">
+                    <div class="results-grid results-grid-3">
+                        <!-- Temperaturas -->
+                        <div class="result-card primary">
+                            <div class="result-card-header">
+                                <h3 class="result-card-title">
+                                    <i class="fas fa-temperature-high"></i>
+                                    Temperaturas
+                                </h3>
+                                <div class="result-card-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                            </div>
+                            <div class="result-card-content">
+                                <div class="result-item">
+                                    <span class="result-label">T. Hogar</span>
+                                    <span class="result-value" id="furnaceTemp">--°C</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">T. Salida</span>
+                                    <span class="result-value" id="outletTemp">--°C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Eficiencia -->
+                        <div class="result-card secondary">
+                            <div class="result-card-header">
+                                <h3 class="result-card-title">
+                                    <i class="fas fa-chart-line"></i>
+                                    Eficiencia
+                                </h3>
+                                <div class="result-card-icon">
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                </div>
+                            </div>
+                            <div class="result-card-content">
+                                <div class="result-item">
+                                    <span class="result-label">Eficiencia Global</span>
+                                    <span class="result-value" id="efficiency">--%</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Energía Útil</span>
+                                    <span class="result-value" id="usefulEnergy">-- MW</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dinámica de Fluidos -->
+                        <div class="result-card accent">
+                            <div class="result-card-header">
+                                <h3 class="result-card-title">
+                                    <i class="fas fa-wind"></i>
+                                    Fluidos
+                                </h3>
+                                <div class="result-card-icon">
+                                    <i class="fas fa-gauge"></i>
+                                </div>
+                            </div>
+                            <div class="result-card-content">
+                                <div class="result-item">
+                                    <span class="result-label">Velocidad Gases</span>
+                                    <span class="result-value" id="gasVelocity">-- m/s</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Caudal Másico</span>
+                                    <span class="result-value" id="massFlow">-- kg/s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfica Principal de Temperaturas -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <h3 class="chart-title">Análisis Térmico</h3>
+                                <p class="chart-subtitle">Distribución de temperaturas en el sistema</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="text-gray-500 hover:text-gray-700">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button class="text-gray-500 hover:text-gray-700">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="temperatureChart" class="chart-area"></div>
+                    </div>
+
+                    <!-- Grid de Gráficas Secundarias -->
+                    <div class="results-grid results-grid-2">
+                        <!-- Composición de Gases Profesional -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <div>
+                                    <h3 class="chart-title">Composición de Gases</h3>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">
+                                            <i class="fas fa-chart-line mr-1"></i>Professional v3.0
+                                        </span>
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">
+                                            <i class="fas fa-atom mr-1"></i>Multi-visualización
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="gasCompositionChart" class="chart-area" style="height: 450px;"></div>
+                        </div>
+
+                        <!-- Eficiencia Energética -->
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <div>
+                                    <h3 class="chart-title">Eficiencia Energética</h3>
+                                    <p class="chart-subtitle">Balance energético del sistema</p>
+                                </div>
+                            </div>
+                            <div id="efficiencyChart" class="chart-area" style="height: 400px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Detalles -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Resultados Detallados</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Parámetro</th>
+                                        <th>Valor</th>
+                                        <th>Unidades</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detailedResults">
+                                    <!-- Se llenará dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado Inicial -->
+                <div id="initialState" class="text-center py-16">
+                    <div class="result-card max-w-md mx-auto">
+                        <div class="result-card-icon mx-auto mb-4" style="width: 64px; height: 64px; font-size: 32px;">
+                            <i class="fas fa-calculator text-green-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sistema de Cálculo Energético</h3>
+                        <p class="text-gray-600 mb-6">Complete los datos de entrada y presione "Calcular" para obtener los resultados termodinámicos</p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full">
+                                <i class="fas fa-check mr-1"></i>38 Cálculos Termodinámicos
+                            </span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full">
+                                <i class="fas fa-check mr-1"></i>Análisis de Sensibilidad
+                            </span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full">
+                                <i class="fas fa-check mr-1"></i>Validación Física
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="js/dml-constants.js?v=1.1"></script>
+    <script src="js/animation.js?v=3.0"></script>
+    <script src="js/safe-display.js?v=1.2"></script>
+    <script src="js/charts-v2.js?v=2.2"></script>
+    <script src="js/gas-composition-pro.js?v=3.0"></script>
+    <script src="js/sensitivity-v2.js?v=2.2"></script>
+    <script src="js/app.js?v=2.4"></script>
+    <script src="js/debug.js?v=1.2"></script>
+    <script src="js/diagnostic-complete.js?v=1.1"></script>
+
+    <!-- Professional Layout Script -->
+    <script>
+        // Sistema de tabs mejorado
+        function showTab(tabName) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remover clase activa de todos los botones
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar tab seleccionado
+            document.getElementById(tabName + '-tab').classList.add('active');
+
+            // Activar botón correspondiente
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Layout Profesional v4.0 inicializado');
+
+            // Agregar data-tab attribute a los botones
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                const tabName = btn.onclick.toString().match(/'([^']+)'/)[1];
+                btn.setAttribute('data-tab', tabName);
+            });
+        });
+    </script>
+</body>
+</html>

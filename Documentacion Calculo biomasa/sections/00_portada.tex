@@ -1,0 +1,67 @@
+% ===================== PORTADA MINIMALISTA CON TABLAS ESTÉTICAS =====================
+\begin{titlepage}
+	\thispagestyle{corporativo}
+
+	\centering
+	\vspace*{2cm}
+
+	{\Large\bfseries INFORME TÉCNICO DE INGENIERÍA}
+
+	\vspace{1cm}
+	\rule{\linewidth}{0.4pt}
+
+	\vspace{0.6cm}
+	{\huge\bfseries \projecttitle}
+
+	\vspace{0.6cm}
+	\rule{\linewidth}{0.4pt}
+
+	\vspace{2cm}
+
+	% Tabla de información del proyecto
+	\begin{table}[h]
+		\raggedright
+		\begin{tabular}{@{}ll@{}}
+			\toprule
+			\textbf{Cliente:} & \targetcompany \\
+			\textbf{Código:} & \documentcode \\
+			\textbf{Fecha:} & \today \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\vspace{2cm}
+
+	% Tabla de equipo de trabajo
+	\begin{table}[h]
+		\raggedright
+		\begin{tabular}{@{}ll@{}}
+			\toprule
+			\textbf{Ingeniero Principal:} & F. Navia \\
+			\textbf{Especialista Técnico:} & J. Arboleda \\
+			\textbf{Revisor Técnico:} & H. Rosero \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\vfill
+
+	% Tabla de control de revisiones mejorada estéticamente
+	\begin{table}[h]
+		\centering
+		\caption*{\textbf{Control de Revisiones}}
+		\label{tab:control_revisiones}
+		\begin{tabular}{@{}lp{3cm}llll@{}}
+			\toprule
+			\textbf{Rev.} & \textbf{Fecha} & \textbf{Descripción} & \textbf{Elaboró} & \textbf{Revisó} & \textbf{Aprobó} \\
+			\midrule
+			0 & 01/11/2025 & Emisión inicial & J. Arboleda & H. Rosero & F. Navia \\
+			1 & -- & Revisión cliente & -- & -- & -- \\
+			2 & -- & Emisión final & -- & -- & -- \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+\end{titlepage}
+
+\newpage

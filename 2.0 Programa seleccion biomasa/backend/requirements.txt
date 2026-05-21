@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+scipy
+python-multipart
+jinja2
+reportlab
+openpyxl
+pytest
+pandas

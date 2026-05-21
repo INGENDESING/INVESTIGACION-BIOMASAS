@@ -1,0 +1,701 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+
+\journal{Revista de Ingeniería Energética (propuesta)}
+
+\begin{document}
+	
+	\begin{frontmatter}
+		
+		\title{Análisis termodinámico detallado de la combustión de bagazo de caña con exceso de aire en Bogotá usando capacidades caloríficas dependientes de la temperatura}
+		
+		\author[aff1]{Jonathan Arboleda G., M.Sc.\tnoteref{t1}}
+		\tnotetext[t1]{Ingeniero químico con experiencia en análisis energético y diseño de plantas de proceso.}
+		\address[aff1]{Departamento de Ingeniería, Bogotá, Colombia}
+		
+		\begin{abstract}
+			En este trabajo se presenta un procedimiento detallado para el análisis energético de la combustión de bagazo de caña en un horno que opera con exceso de aire bajo las condiciones ambientales de Bogotá (alta montaña, presión reducida y aire húmedo). Se parte del análisis elemental del bagazo en base seca, de su humedad en base húmeda y de un poder calorífico inferior (PCI) de diseño. A partir de estos datos se calculan el poder calorífico superior (PCS) mediante la ecuación de Dulong, el PCI en base húmeda, el aire estequiométrico y con 30\% de exceso, la composición molar y másica de los gases de combustión y el caudal de gases generado para una carga de 3~t/h de bagazo. Para el cálculo de la temperatura de llama adiabática y de la temperatura real de los gases a la salida del horno se emplean capacidades caloríficas dependientes de la temperatura para \(\mathrm{CO_2}\), \(\mathrm{H_2O}\), \(\mathrm{N_2}\) y \(\mathrm{O_2}\), utilizando las ecuaciones de Shomate publicadas por NIST. Finalmente, se determinan la densidad de los gases, el caudal volumétrico, la velocidad en un ducto de 30~in de diámetro interno, la caída de presión por metro mediante la ecuación de Darcy--Weisbach y la pérdida de temperatura por metro en un ducto estándar con revestimiento refractario. El procedimiento constituye una guía reproducible para el diseño y chequeo de sistemas de combustión de biomasa con rigor termodinámico a nivel de posgrado.
+		\end{abstract}
+		
+		\begin{keyword}
+			Biomasa \sep bagazo de caña \sep combustión \sep temperatura de llama adiabática \sep ecuación de Shomate \sep psicrometría \sep diseño de hornos
+		\end{keyword}
+		
+	\end{frontmatter}
+	
+	\section{Introducción}
+	
+	La combustión de biomasa lignocelulósica, como el bagazo de caña, es una tecnología ampliamente utilizada para la generación de vapor y gases calientes en la industria azucarera y en sistemas de cogeneración. El diseño riguroso de hornos y calderas que emplean este tipo de combustible requiere una caracterización detallada del combustible, del aire de combustión y de los productos de combustión, especialmente cuando el sistema opera en condiciones alejadas de la norma, como sucede en ciudades de gran altitud sobre el nivel del mar.
+	
+	En Bogotá, con una altitud aproximada de 2640~m y presiones atmosféricas del orden de 75~kPa, la densidad del aire y las propiedades psicrométricas difieren significativamente de las condiciones de referencia a nivel del mar. Ignorar estos efectos puede conducir a errores apreciables en la estimación del caudal de aire, de la temperatura de llama y de las pérdidas en ductos de gases.
+	
+	Este artículo presenta un procedimiento de cálculo detallado, orientado a ingenieros de nivel de maestría, que integra:
+	\begin{itemize}
+		\item análisis elemental del bagazo en base seca,
+		\item corrección a base húmeda con humedad conocida,
+		\item psicrometría para el aire ambiente a la presión de Bogotá,
+		\item estequiometría de combustión con exceso de aire,
+		\item uso de capacidades caloríficas \(C_p(T)\) dependientes de la temperatura mediante las ecuaciones de Shomate de NIST,
+		\item cálculo de temperatura de llama adiabática y de la temperatura de los gases considerando que el 90\% de la energía química se transfiere a los gases,
+		\item análisis de velocidad, caída de presión y pérdida de temperatura en un ducto de gases refractario.
+	\end{itemize}
+	
+	\section{Descripción del problema y datos de diseño}
+	
+	Se considera un horno de biomasa que quema bagazo de caña con las siguientes características:
+	
+	\begin{itemize}
+		\item Caudal de bagazo: \(\dot{m}_\text{bagazo} = 3000~\text{kg/h}\) (base húmeda).
+		\item Análisis elemental en base seca del bagazo (fracciones másicas, \% en masa):
+		
+		\begin{center}
+			\begin{tabular}{ll}
+				C & 50,29\% \\
+				H & 5,82\% \\
+				O & 42,94\% \\
+				N & 0,22\% \\
+				S & 0,08\% \\
+				Cenizas & 0,66\% \\
+				Total base seca & 100,0\%
+			\end{tabular}
+		\end{center}
+		
+		\item Humedad total del bagazo en base húmeda: \(M = 35,090\%\).
+		\item Poder calorífico inferior de diseño en base húmeda: \(\text{PCI}_\text{diseño} = 11\,367~\text{kJ/kg}\).
+		\item Exceso de aire: 30\% sobre el aire estequiométrico.
+		\item Aire de combustión a condiciones típicas de Bogotá:
+		\begin{itemize}
+			\item Temperatura de bulbo seco: \(T_\text{amb} = 15~^{\circ}\text{C}\).
+			\item Presión atmosférica: \(P \approx 75{,}2~\text{kPa}\).
+			\item Humedad relativa: \(\varphi \approx 80\%\) (valor típico representativo).
+		\end{itemize}
+		\item Se supone que el 90\% de la energía química (PCI) se transfiere a los gases de combustión y el 10\% se pierde al entorno del horno.
+	\end{itemize}
+	
+	El objetivo es obtener:
+	\begin{enumerate}
+		\item Poder calorífico superior (PCS) en base seca y comparación con el PCI.
+		\item Humedad del aire ambiente (relación de humedad y fracción másica de agua).
+		\item Aire estequiométrico y aire con 30\% de exceso.
+		\item Composición molar y másica de los gases de combustión.
+		\item Temperatura de llama adiabática usando \(C_p(T)\) de Shomate.
+		\item Temperatura real de los gases a la salida del horno con 90\% de la energía en los gases.
+		\item Caudal másico y volumétrico de gases.
+		\item Velocidad, caída de presión y pérdida de temperatura en un ducto de 30~in de diámetro interno con revestimiento refractario.
+	\end{enumerate}
+	
+	\section{Bases termodinámicas y ecuaciones empleadas}
+	
+	\subsection{Conversión entre base seca y base húmeda}
+	
+	Sea \(M\) la fracción másica de humedad en base húmeda del bagazo y \(x_\text{seco} = 1-M\) la fracción másica de sólidos secos. Para un kilogramo de bagazo húmedo:
+	
+	\begin{align}
+		m_\text{seco} &= x_\text{seco}\ \text{(kg seco/kg húmedo)}, \\
+		m_\text{agua,bagazo} &= M\ \text{(kg agua/kg húmedo)}.
+	\end{align}
+	
+	Alternativamente, si se trabaja por 1~kg de bagazo seco, la masa de bagazo húmedo asociada es:
+	
+	\begin{equation}
+		m_\text{húmedo} = \frac{1}{x_\text{seco}} \quad\Rightarrow\quad
+		m_\text{agua,bagazo} = m_\text{húmedo} - 1.
+	\end{equation}
+	
+	En este caso, con \(M = 0{,}35090\), se tiene \(x_\text{seco} = 0{,}64910\) y:
+	
+	\begin{equation}
+		m_\text{agua,bagazo} \approx 0{,}541~\text{kg agua/kg seco}.
+	\end{equation}
+	
+	\subsection{Cálculo del PCS a partir del análisis elemental}
+	
+	Existen diversas correlaciones para estimar el poder calorífico superior (PCS) de combustibles sólidos a partir del análisis elemental. Una de las más utilizadas para biomasa es la ecuación de Dulong en unidades SI \cite{Paliva2022}:
+	
+	\begin{equation}
+		\text{PCS}_\text{seca}\;[\text{kJ/kg}] = 338{,}3\,C + 1443\,(H - O/8) + 94{,}2\,S,
+		\label{eq:Dulong}
+	\end{equation}
+	
+	donde \(C\), \(H\), \(O\) y \(S\) son las fracciones másicas en base seca (en \%) de carbono, hidrógeno, oxígeno y azufre, respectivamente.
+	
+	Para el bagazo considerado:
+	
+	\begin{align}
+		C &= 50{,}29, &
+		H &= 5{,}82, &
+		O &= 42{,}94, &
+		S &= 0{,}08.
+	\end{align}
+	
+	Sustituyendo en la ecuación~\eqref{eq:Dulong} se obtiene:
+	
+	\begin{equation}
+		\text{PCS}_\text{seca} \approx 17\,674~\text{kJ/kg} \approx 17{,}7~\text{MJ/kg seco}.
+	\end{equation}
+	
+	\subsection{PCI en base húmeda}
+	
+	El paso de PCS en base seca a PCI en base húmeda requiere descontar el calor de vaporización del agua formada por el hidrógeno del combustible y el agua original presente como humedad. Una forma de expresar esta corrección para biomasa es \cite{Paliva2022}:
+	
+	\begin{equation}
+		\text{PCI}_\text{húmedo}
+		= \text{PCS}_\text{seca}(1-M)
+		- 2{,}443\left[M + 9H(1-M)\right],
+		\label{eq:LHV_biomasa}
+	\end{equation}
+	
+	donde \(M\) es la fracción de humedad en base húmeda y \(H\) es la fracción másica de hidrógeno en base seca (en unidad adimensional, no en \%).
+	
+	Para los datos del bagazo:
+	
+	\begin{equation}
+		\text{PCI}_\text{calc} \approx 9780~\text{kJ/kg (base húmeda)} \approx 9{,}8~\text{MJ/kg de bagazo húmedo}.
+	\end{equation}
+	
+	En el problema se adopta un valor de diseño mayor,
+	\(\text{PCI}_\text{diseño} = 11\,367~\text{kJ/kg}\), que típicamente proviene de mediciones experimentales o de un rango de operación específico. En el análisis energético detallado se ha utilizado este valor de diseño para los balances de energía, manteniendo el valor calculado como referencia.
+	
+	\subsection{Psicrometría del aire ambiente}
+	
+	Para el aire ambiente se calcula la relación de humedad \(W\) (kg de agua / kg de aire seco). A partir de la presión parcial de vapor \(P_w\) y la presión total \(P\), la relación de humedad se expresa como \cite{ASHRAEPsychro,EngToolboxHum}:
+	
+	\begin{equation}
+		W = 0{,}62198\,\frac{P_w}{P - P_w}.
+		\label{eq:W_def}
+	\end{equation}
+	
+	La presión de vapor de saturación del agua a la temperatura del bulbo seco puede obtenerse de correlaciones tipo Antoine o Tetens. Una forma práctica en unidades kPa es:
+	
+	\begin{equation}
+		P_{ws}(T) \approx 0{,}61078\,
+		\exp\!\left(\frac{17{,}27\,T}{T+237{,}3}\right),
+	\end{equation}
+	
+	donde \(T\) está en grados Celsius. La presión parcial de vapor a una humedad relativa \(\varphi\) es:
+	
+	\begin{equation}
+		P_w = \varphi\,P_{ws}(T).
+	\end{equation}
+	
+	Para \(T_\text{amb} = 15~^{\circ}\text{C}\), \(P \approx 75{,}2~\text{kPa}\) y \(\varphi = 0{,}80\), se obtiene:
+	
+	\begin{align}
+		P_{ws} &\approx 1{,}705~\text{kPa}, \\
+		P_w &\approx 0{,}8\times 1{,}705 \approx 1{,}36~\text{kPa}, \\
+		W &\approx 0{,}62198\,\frac{1{,}36}{75{,}2 - 1{,}36}
+		\approx 0{,}0115\;\text{kg H}_2\text{O/kg aire seco}.
+	\end{align}
+	
+	La fracción másica de agua en el aire húmedo resulta:
+	
+	\begin{equation}
+		x_\text{H$_2$O,aire} = \frac{W}{1+W} \approx 0{,}0114
+		\quad(\approx 1{,}1\% \text{ en masa}),
+	\end{equation}
+	
+	mientras que la fracción molar de vapor de agua es:
+	
+	\begin{equation}
+		y_\text{H$_2$O,aire} = \frac{P_w}{P} \approx \frac{1{,}36}{75{,}2}
+		\approx 0{,}018 \quad (\approx 1{,}8\% \text{ en mol}).
+	\end{equation}
+	
+	\subsection{Estequiometría de combustión a partir del análisis elemental}
+	
+	Se realiza la estequiometría por 1~kg de combustible seco. A partir de las fracciones másicas \(w_i\) y de las masas molares \(M_i\), se obtienen los moles de cada elemento:
+	
+	\begin{align}
+		n_C &= \frac{w_C}{M_C}, &
+		n_H &= \frac{w_H}{M_H}, &
+		n_O &= \frac{w_O}{M_O}, \\
+		n_N &= \frac{w_N}{M_N}, &
+		n_S &= \frac{w_S}{M_S}.
+	\end{align}
+	
+	Con:
+	\begin{align*}
+		M_C &= 12{,}011~\text{kg/kmol}, &
+		M_H &= 1{,}008~\text{kg/kmol}, \\
+		M_O &= 16{,}000~\text{kg/kmol}, &
+		M_N &= 14{,}007~\text{kg/kmol}, \\
+		M_S &= 32{,}060~\text{kg/kmol},
+	\end{align*}
+	
+	resultan, por 1~kg de bagazo seco:
+	\begin{align}
+		n_C &\approx 0{,}04187\;\text{kmol}, &
+		n_H &\approx 0{,}05774\;\text{kmol}, \\
+		n_O &\approx 0{,}02684\;\text{kmol}, &
+		n_N &\approx 0{,}000157\;\text{kmol}, \\
+		n_S &\approx 2{,}50\times 10^{-5}\;\text{kmol}.
+	\end{align}
+	
+	La demanda estequiométrica de oxígeno se calcula como:
+	
+	\begin{equation}
+		n_{\text{O}_2,\text{st}} = n_C + \frac{n_H}{4} + n_S - \frac{n_O}{2},
+	\end{equation}
+	
+	lo que produce:
+	
+	\begin{equation}
+		n_{\text{O}_2,\text{st}} \approx 0{,}04291\;\text{kmol O}_2/\text{kg seco}.
+	\end{equation}
+	
+	Asumiendo aire seco con \(y_{\text{O}_2} = 0{,}21\) y \(y_{\text{N}_2} = 0{,}79\), los moles de aire estequiométrico por kg de combustible seco son:
+	
+	\begin{equation}
+		n_{\text{aire,st}} = \frac{n_{\text{O}_2,\text{st}}}{0{,}21}
+		\approx 0{,}2043\;\text{kmol/kg seco}.
+	\end{equation}
+	
+	Con 30\% de exceso de aire:
+	
+	\begin{equation}
+		n_{\text{aire,real}} = 1{,}30\,n_{\text{aire,st}}
+		\approx 0{,}2656\;\text{kmol/kg seco}.
+	\end{equation}
+	
+	La masa de aire seco asociada (masa molar promedio \(M_\text{aire}\approx 28{,}84~\text{kg/kmol}\)) es:
+	
+	\begin{equation}
+		m_{\text{aire,seco}} \approx n_{\text{aire,real}}\,M_\text{aire}
+		\approx 7{,}66~\text{kg aire seco/kg seco}.
+	\end{equation}
+	
+	\subsection{Ecuaciones de Shomate para \(C_p(T)\) y entalpía}
+	
+	Para las especies gaseosas principales \(\mathrm{CO_2}\), \(\mathrm{H_2O}\), \(\mathrm{N_2}\) y \(\mathrm{O_2}\) se emplean las ecuaciones de Shomate tal como se presentan en el NIST Chemistry WebBook \cite{NISTCO2,NISTH2O,NISTWebbook}. En forma general:
+	
+	\begin{align}
+		C_p^\circ(T) &= A + B\,t + C\,t^2 + D\,t^3 + \frac{E}{t^2}, \\
+		H^\circ(T) - H^\circ_{298} &= A\,t + \frac{B\,t^2}{2} + \frac{C\,t^3}{3}
+		+ \frac{D\,t^4}{4} - \frac{E}{t} + F - H,
+	\end{align}
+	
+	donde:
+	\begin{itemize}
+		\item \(C_p^\circ\) está en J/mol·K,
+		\item \(H^\circ(T) - H^\circ_{298}\) está en kJ/mol,
+		\item \(t = T/1000\) con \(T\) en K,
+		\item \(A,\dots,H\) son coeficientes tabulados para cada especie y rango de temperatura.
+	\end{itemize}
+	
+	La entalpía sensible de cada especie por kmol, respecto a 298~K, se obtiene evaluando \(H^\circ(T) - H^\circ_{298}\). Para la mezcla de gases de combustión, la entalpía sensible por kg de combustible se calcula como:
+	
+	\begin{equation}
+		Q_\text{gases}(T) = \sum_i n_i \left[H_i(T) - H_i(298\ \text{K})\right],
+		\label{eq:Qmix}
+	\end{equation}
+	
+	donde \(n_i\) son los moles de cada especie generados por kg de bagazo (húmedo o seco, según la base seleccionada).
+	
+	En este trabajo se utilizan los coeficientes de Shomate para gas en el intervalo 500~K \(\leq T \leq\) 1700~K, y para temperaturas mayores se emplean los coeficientes del intervalo superior, siguiendo las recomendaciones de NIST \cite{NISTCO2,NISTH2O}.
+	
+	\section{Procedimiento de cálculo paso a paso}
+	
+	\subsection{Paso 1: conversión a base húmeda y verificación del PCI}
+	
+	Con \(M = 0{,}35090\) se tiene:
+	\begin{align}
+		x_\text{seco} &= 1 - M = 0{,}64910, \\
+		m_\text{agua,bagazo} &\approx 0{,}541~\text{kg agua/kg seco}.
+	\end{align}
+	
+	Aplicando la ecuación~\eqref{eq:LHV_biomasa} se obtiene un
+	\(\text{PCI}_\text{calc} \approx 9{,}8~\text{MJ/kg de bagazo húmedo}\), valor razonable para bagazo con este contenido de humedad. Se adopta, no obstante, el valor de diseño
+	\(\text{PCI}_\text{diseño} = 11{,}367~\text{kJ/kg}\) para el balance de energía, asumiendo que proviene de mediciones experimentales.
+	
+	\subsection{Paso 2: psicrometría del aire en Bogotá}
+	
+	Se calcula la presión de saturación de vapor a 15~\(^\circ\text{C}\):
+	
+	\begin{equation}
+		P_{ws}(15^\circ\text{C}) \approx 1{,}705~\text{kPa}.
+	\end{equation}
+	
+	Con humedad relativa \(\varphi = 0{,}80\):
+	
+	\begin{align}
+		P_w &\approx 0{,}80\times 1{,}705 \approx 1{,}36~\text{kPa}, \\
+		W &\approx 0{,}62198\,
+		\frac{1{,}36}{75{,}2 - 1{,}36} \approx 0{,}0115\;\text{kg H}_2\text{O/kg aire seco}.
+	\end{align}
+	
+	Para cada 1~kg de combustible seco se requieren aproximadamente 7,66~kg de aire seco, por lo que el agua arrastrada por el aire de combustión es:
+	
+	\begin{equation}
+		m_{\text{H}_2\text{O,aire}} = W\,m_{\text{aire,seco}}
+		\approx 0{,}0115\times 7{,}66 \approx 0{,}088~\text{kg agua/kg seco}.
+	\end{equation}
+	
+	\subsection{Paso 3: aire estequiométrico y con exceso}
+	
+	Usando los moles calculados en la sección anterior:
+	\begin{align}
+		n_{\text{O}_2,\text{st}} &\approx 0{,}04291\;\text{kmol/kg seco}, \\
+		n_{\text{aire,st}} &\approx 0{,}2043\;\text{kmol/kg seco}, \\
+		n_{\text{aire,real}} &= 1{,}3\,n_{\text{aire,st}}
+		\approx 0{,}2656\;\text{kmol/kg seco}.
+	\end{align}
+	
+	La masa de aire seco por kg de combustible seco es:
+	
+	\begin{equation}
+		m_{\text{aire,seco}} \approx n_{\text{aire,real}}\,M_\text{aire}
+		\approx 7{,}66~\text{kg aire seco/kg seco}.
+	\end{equation}
+	
+	\subsection{Paso 4: moles y masa de productos de combustión}
+	
+	Suponiendo combustión completa, los productos por kg de bagazo seco son:
+	
+	\begin{align}
+		n_{\text{CO}_2} &= n_C \approx 0{,}04187, \\
+		n_{\text{H}_2\text{O,comb}} &= \frac{n_H}{2} \approx 0{,}02887, \\
+		n_{\text{SO}_2} &= n_S \approx 2{,}50\times 10^{-5}, \\
+		n_{\text{N}_2} &= 0{,}79\,n_{\text{aire,real}} + \frac{n_N}{2}
+		\approx 0{,}20993, \\
+		n_{\text{O}_2,\text{exc}} &= 0{,}21\,n_{\text{aire,real}} - n_{\text{O}_2,\text{st}}
+		\approx 0{,}01287.
+	\end{align}
+	
+	La humedad propia del bagazo y la humedad del aire se convierten en vapor de agua adicional:
+	
+	\begin{align}
+		n_{\text{H}_2\text{O,bagazo}} &=
+		\frac{m_{\text{H}_2\text{O,bagazo}}}{M_{\text{H}_2\text{O}}}
+		\approx \frac{0{,}541}{18{,}015}
+		\approx 0{,}03001, \\
+		n_{\text{H}_2\text{O,aire}} &=
+		\frac{0{,}088}{18{,}015} \approx 0{,}00489.
+	\end{align}
+	
+	El total de agua en los gases por kg de bagazo seco es:
+	
+	\begin{equation}
+		n_{\text{H}_2\text{O,tot}} = n_{\text{H}_2\text{O,comb}}
+		+ n_{\text{H}_2\text{O,bagazo}} + n_{\text{H}_2\text{O,aire}}
+		\approx 0{,}06376\;\text{kmol/kg seco}.
+	\end{equation}
+	
+	La suma total de moles de gases húmedos por kg seco es:
+	
+	\begin{equation}
+		n_\text{tot,húmedo} = n_{\text{CO}_2} + n_{\text{H}_2\text{O,tot}}
+		+ n_{\text{N}_2} + n_{\text{O}_2,\text{exc}} + n_{\text{SO}_2}
+		\approx 0{,}3285\;\text{kmol/kg seco}.
+	\end{equation}
+	
+	Las fracciones molares húmedas son, aproximadamente:
+	\begin{align}
+		y_{\text{CO}_2} &\approx 0{,}1275, &
+		y_{\text{H}_2\text{O}} &\approx 0{,}1941, \\
+		y_{\text{O}_2} &\approx 0{,}0392, &
+		y_{\text{N}_2} &\approx 0{,}6391.
+	\end{align}
+	
+	La masa de gases por kg de bagazo seco se obtiene multiplicando los moles de cada especie por su masa molar y sumando:
+	
+	\begin{equation}
+		m_{\text{gases,seco}} \approx 9{,}29~\text{kg gases/kg seco}.
+	\end{equation}
+	
+	Por kg de bagazo húmedo (factor \(x_\text{seco}\)):
+	
+	\begin{equation}
+		m_{\text{gases,húmedo}} = m_{\text{gases,seco}}\,x_\text{seco}
+		\approx 9{,}29\times 0{,}6491 \approx 6{,}03~\text{kg gases/kg bagazo húmedo}.
+	\end{equation}
+	
+	\subsection{Paso 5: temperatura de llama adiabática con \(C_p(T)\)}
+	
+	Se plantea un balance de energía sobre la combustión completa de 1~kg de bagazo húmedo, considerando que los reactivos entran a 298~K y que todos los productos permanecen en fase gaseosa:
+	
+	\begin{equation}
+		\text{PCI}_\text{diseño}
+		= Q_\text{gases}(T_\text{ad})
+		= \sum_i n_i \left[H_i(T_\text{ad}) - H_i(298\ \text{K})\right].
+	\end{equation}
+	
+	Los coeficientes de Shomate para \(\mathrm{CO_2}\), \(\mathrm{H_2O}\), \(\mathrm{N_2}\) y \(\mathrm{O_2}\) se toman del NIST Chemistry WebBook \cite{NISTCO2,NISTH2O,NISTWebbook}. La ecuación se resuelve de forma numérica (por ejemplo, mediante un método de bisección o Newton--Raphson) evaluando la entalpía sensible de cada especie con las ecuaciones de Shomate en cada iteración.
+	
+	Para el caso estudiado, usando \(\text{PCI}_\text{diseño} = 11\,367~\text{kJ/kg}\), se obtiene:
+	
+	\begin{equation}
+		T_\text{ad} \approx 1744~\text{K} \approx 1471~^{\circ}\text{C}.
+	\end{equation}
+	
+	\subsection{Paso 6: temperatura real de los gases con 90\% de energía en los gases}
+	
+	El problema indica que el 90\% de la energía química se transfiere a los gases y el 10\% se pierde al entorno del horno. En términos de balance de energía:
+	
+	\begin{equation}
+		Q_\text{gases}(T_\text{salida})
+		= 0{,}9\;\text{PCI}_\text{diseño}.
+	\end{equation}
+	
+	Usando la misma expresión de entalpía de mezcla \eqref{eq:Qmix}:
+	
+	\begin{equation}
+		\sum_i n_i \left[H_i(T_\text{salida}) - H_i(298\ \text{K})\right]
+		= 0{,}9\,\text{PCI}_\text{diseño}.
+	\end{equation}
+	
+	La resolución numérica de esta ecuación, con la composición calculada y las ecuaciones de Shomate, conduce a:
+	
+	\begin{equation}
+		T_\text{salida} \approx 1614~\text{K} \approx 1341~^{\circ}\text{C}.
+	\end{equation}
+	
+	\subsection{Paso 7: propiedades de la mezcla y densidad de gases}
+	
+	La masa molar promedio de la mezcla de gases se obtiene como:
+	
+	\begin{equation}
+		\overline{M} = \frac{\sum_i n_i M_i}{\sum_i n_i}
+		\approx 28{,}27~\text{kg/kmol}.
+	\end{equation}
+	
+	La constante de gases específicos de la mezcla es:
+	
+	\begin{equation}
+		R_\text{esp} = \frac{R_u}{\overline{M}}
+		= \frac{8314~\text{J/(kmol K)}}{28{,}27~\text{kg/kmol}}
+		\approx 294~\text{J/(kg K)}.
+	\end{equation}
+	
+	Suponiendo que la presión media en el ducto es aproximadamente la atmosférica de Bogotá, \(P \approx 75{,}2~\text{kPa}\), la densidad de los gases a la salida del horno se obtiene de la ecuación de gas ideal:
+	
+	\begin{equation}
+		\rho_\text{salida}
+		= \frac{P}{R_\text{esp}\,T_\text{salida}}
+		\approx \frac{75\,200}{294\times 1614}
+		\approx 0{,}158~\text{kg/m}^3.
+	\end{equation}
+	
+	\subsection{Paso 8: caudal másico y volumétrico de gases}
+	
+	Para un caudal de bagazo de 3000~kg/h en base húmeda, el caudal másico de gases es:
+	
+	\begin{align}
+		\dot m_\text{gases}
+		&= \dot m_\text{bagazo}\times m_{\text{gases,húmedo}} \\
+		&\approx 3000\times 6{,}03
+		\approx 1{,}81\times 10^4~\text{kg/h} \approx 5{,}02~\text{kg/s}.
+	\end{align}
+	
+	El caudal volumétrico de gases a la temperatura de salida es:
+	
+	\begin{equation}
+		\dot V_\text{gases}
+		= \frac{\dot m_\text{gases}}{\rho_\text{salida}}
+		\approx \frac{5{,}02}{0{,}158}
+		\approx 31{,}7~\text{m}^3/\text{s}.
+	\end{equation}
+	
+	\subsection{Paso 9: velocidad en un ducto de 30~in de diámetro interno}
+	
+	El ducto de salida tiene un diámetro interno de 30~in, equivalente a:
+	
+	\begin{equation}
+		D_i = 30\times 0{,}0254~\text{m}
+		\approx 0{,}762~\text{m}.
+	\end{equation}
+	
+	El área de la sección transversal es:
+	
+	\begin{equation}
+		A = \frac{\pi D_i^2}{4}
+		\approx \frac{\pi(0{,}762)^2}{4}
+		\approx 0{,}456~\text{m}^2.
+	\end{equation}
+	
+	La velocidad media de los gases en el ducto es entonces:
+	
+	\begin{equation}
+		v = \frac{\dot V_\text{gases}}{A}
+		\approx \frac{31{,}7}{0{,}456}
+		\approx 69{,}5~\text{m/s}.
+	\end{equation}
+	
+	\subsection{Paso 10: caída de presión por metro (Darcy--Weisbach)}
+	
+	La caída de presión por fricción en un ducto recto puede estimarse mediante la ecuación de Darcy--Weisbach:
+	
+	\begin{equation}
+		\frac{\Delta P}{L}
+		= f\,\frac{\rho v^2}{2D_i},
+	\end{equation}
+	
+	donde \(f\) es el factor de fricción de Darcy, \(\rho\) la densidad, \(v\) la velocidad y \(D_i\) el diámetro interno.
+	
+	El número de Reynolds es:
+	
+	\begin{equation}
+		\text{Re} = \frac{\rho v D_i}{\mu},
+	\end{equation}
+	
+	donde \(\mu\) es la viscosidad dinámica de los gases. A temperaturas del orden de 1300~\(^\circ\text{C}\), la viscosidad de mezclas tipo aire/gases de combustión se encuentra alrededor de \(\mu \approx 3{,}7\times 10^{-5}~\text{Pa·s}\).
+	
+	Con \(\rho \approx 0{,}158~\text{kg/m}^3\), \(v \approx 69{,}5~\text{m/s}\) y \(D_i = 0{,}762~\text{m}\):
+	
+	\begin{equation}
+		\text{Re} \approx
+		\frac{0{,}158\times 69{,}5\times 0{,}762}{3{,}7\times 10^{-5}}
+		\approx 2{,}3\times 10^5,
+	\end{equation}
+	lo que indica flujo turbulento plenamente desarrollado.
+	
+	Para un ducto refractario se puede asumir una rugosidad equivalente del orden de \(\varepsilon \approx 0{,}15~\text{mm}\). El factor de fricción se estima mediante la ecuación de Haaland:
+	
+	\begin{equation}
+		\frac{1}{\sqrt{f}} =
+		-1{,}8\log_{10}\left[
+		\left(\frac{\varepsilon/D_i}{3{,}7}\right)^{1{,}11}
+		+ \frac{6{,}9}{\text{Re}}
+		\right].
+	\end{equation}
+	
+	Sustituyendo los valores, se obtiene aproximadamente:
+	
+	\begin{equation}
+		f \approx 0{,}0166.
+	\end{equation}
+	
+	La caída de presión por metro de ducto es entonces:
+	
+	\begin{align}
+		\frac{\Delta P}{L}
+		&\approx 0{,}0166\,
+		\frac{0{,}158\times (69{,}5)^2}{2\times 0{,}762} \\
+		&\approx 8{,}3~\text{Pa/m},
+	\end{align}
+	
+	equivalente a:
+	
+	\begin{equation}
+		\frac{\Delta P}{L}
+		\approx \frac{8{,}3}{9{,}81}
+		\approx 0{,}85~\text{mm c.a./m}.
+	\end{equation}
+	
+	\subsection{Paso 11: pérdida de temperatura por metro en un ducto refractario}
+	
+	Para estimar la pérdida de temperatura de los gases a lo largo del ducto se considera un modelo unidimensional de enfriamiento con un coeficiente global de transferencia de calor \(U\) entre los gases calientes y el ambiente. El balance diferencial de energía por unidad de longitud es:
+	
+	\begin{equation}
+		\dot m_\text{gases} C_{p,\text{mix}}(T)\,
+		\frac{dT}{dx} = -U\,\pi D_o (T - T_\text{amb}),
+	\end{equation}
+	
+	donde:
+	\begin{itemize}
+		\item \(D_o\) es el diámetro exterior del ducto (incluyendo refractario y aislamiento),
+		\item \(C_{p,\text{mix}}(T)\) es el calor específico másico de la mezcla a la temperatura \(T\).
+	\end{itemize}
+	
+	Reordenando:
+	
+	\begin{equation}
+		\frac{dT}{dx} = -K(T)\,(T - T_\text{amb}),
+		\quad
+		K(T) = \frac{U\,\pi D_o}{\dot m_\text{gases} C_{p,\text{mix}}(T)}.
+	\end{equation}
+	
+	Para un ducto refractario con aislamiento medio se puede suponer un coeficiente global del orden de
+	\(U \approx 6~\text{W/(m}^2\text{K)}\) y un diámetro exterior \(D_o \approx 0{,}96~\text{m}\). Evaluando el calor específico de mezcla con las ecuaciones de Shomate a la temperatura de salida (\(T_\text{salida} \approx 1614~\text{K}\)), se obtiene un valor promedio:
+	
+	\begin{equation}
+		C_{p,\text{mix}}(T_\text{salida}) \approx 1{,}44~\text{kJ/(kg K)}.
+	\end{equation}
+	
+	Con \(\dot m_\text{gases} \approx 5{,}02~\text{kg/s}\) el coeficiente inicial \(K\) es:
+	
+	\begin{equation}
+		K \approx \frac{6\,\pi\times 0{,}96}{5{,}02\times 1{,}44\times 10^3}
+		\approx 2{,}5\times 10^{-3}\;\text{m}^{-1}.
+	\end{equation}
+	
+	La pendiente inicial de la temperatura es:
+	
+	\begin{align}
+		\left.\frac{dT}{dx}\right|_{x=0}
+		&\approx -K\,(T_\text{salida} - T_\text{amb}) \\
+		&\approx -2{,}5\times 10^{-3}\,(1614 - 288) \\
+		&\approx -3{,}3~\text{K/m}.
+	\end{align}
+	
+	Es decir, la temperatura de los gases disminuye inicialmente del orden de 3~\(^\circ\text{C}\) por metro de ducto, reduciéndose progresivamente conforme la temperatura se acerca a la del ambiente.
+	
+	\section{Resultados resumidos y discusión}
+	
+	A partir del procedimiento descrito se obtienen los siguientes valores representativos:
+	
+	\begin{itemize}
+		\item PCS en base seca: \(\text{PCS}_\text{seca} \approx 17{,}7~\text{MJ/kg seco}\).
+		\item PCI calculado en base húmeda: \(\text{PCI}_\text{calc} \approx 9{,}8~\text{MJ/kg de bagazo húmedo}\); PCI de diseño empleado en balances: \(\text{PCI}_\text{diseño} = 11{,}37~\text{MJ/kg}\).
+		\item Aire estequiométrico: \(\approx 7{,}0~\text{kg aire seco/kg seco}\); aire real con 30\% de exceso: \(\approx 7{,}66~\text{kg aire seco/kg seco}\).
+		\item Masa de gases de combustión: \(\approx 9{,}29~\text{kg/kg seco}\) o \(\approx 6{,}03~\text{kg/kg bagazo húmedo}\).
+		\item Temperatura de llama adiabática: \(T_\text{ad} \approx 1744~\text{K} \approx 1471~^{\circ}\text{C}\).
+		\item Temperatura de gases a la salida del horno con 90\% de energía en los gases: \(T_\text{salida} \approx 1614~\text{K} \approx 1341~^{\circ}\text{C}\).
+		\item Densidad de gases a la salida (Bogotá, \(\approx 75{,}2~\text{kPa}\)): \(\rho_\text{salida} \approx 0{,}158~\text{kg/m}^3\).
+		\item Caudal másico de gases: \(\approx 5{,}02~\text{kg/s}\); caudal volumétrico: \(\approx 31{,}7~\text{m}^3/\text{s}\).
+		\item Velocidad en ducto de 30~in de diámetro interno: \(\approx 69{,}5~\text{m/s}\).
+		\item Caída de presión por metro: \(\approx 8{,}3~\text{Pa/m}\) (\(\approx 0{,}85~\text{mm c.a./m}\)).
+		\item Pérdida de temperatura inicial en ducto refractario: \(\approx 3{,}3~^{\circ}\text{C/m}\) para \(U \approx 6~\text{W/(m}^2\text{K)}\).
+	\end{itemize}
+	
+	Estos resultados son coherentes con lo esperado para un horno de biomasa que opera con un exceso moderado de aire y con un combustible con alto contenido de humedad. El uso de capacidades caloríficas dependientes de la temperatura evita subestimar la temperatura de llama y mejora la precisión en el cálculo de la entalpía de los gases y, por ende, de la temperatura real de salida.
+	
+	\section{Conclusiones}
+	
+	Se ha desarrollado un procedimiento de cálculo detallado para la combustión de bagazo de caña en un horno con exceso de aire bajo las condiciones ambientales de Bogotá. Los elementos clave del análisis son:
+	
+	\begin{enumerate}
+		\item La combinación del análisis elemental del combustible con la ecuación de Dulong permite verificar la consistencia del PCS y del PCI de diseño.
+		\item La inclusión de la humedad del combustible y de la humedad del aire de combustión es esencial para determinar correctamente la cantidad total de agua en los gases y, por tanto, su capacidad calorífica.
+		\item El cálculo estequiométrico a partir del análisis elemental, con exceso de aire del 30\%, proporciona la base para determinar la composición molar y másica de los gases.
+		\item El uso de las ecuaciones de Shomate de NIST para \(C_p(T)\) y entalpía permite estimar la temperatura de llama adiabática y la temperatura de salida con pérdidas de forma rigurosa, evitando la simplificación de un \(C_p\) constante.
+		\item Los resultados de velocidad, caída de presión y pérdida de temperatura en el ducto son compatibles con un diseño típico de horno de biomasa y pueden emplearse como referencia para el dimensionamiento de ventiladores, chimeneas y revestimientos.
+	\end{enumerate}
+	
+	El método presentado es fácilmente extensible a otros combustibles sólidos (biomasa, biocarbones, residuos agrícolas) y a otras condiciones de operación, siempre que se disponga del análisis elemental y de un valor confiable del PCI.
+	
+	\section*{Agradecimientos}
+	
+	El autor agradece la disponibilidad pública de la base de datos termodinámica del NIST, que facilita el uso de propiedades dependientes de la temperatura en cálculos de ingeniería.
+	
+	\bibliographystyle{elsarticle-num}
+	\begin{thebibliography}{99}
+		
+		\bibitem{NISTWebbook}
+		P.J.~Linstrom, W.G.~Mallard (Eds.), \emph{NIST Chemistry WebBook, NIST Standard Reference Database Number 69}, National Institute of Standards and Technology, Gaithersburg, MD, \url{https://webbook.nist.gov}, acceso 2025.
+		
+		\bibitem{NISTCO2}
+		NIST Chemistry WebBook, ficha de \(\mathrm{CO_2}\) (gas): calor específico y entalpía mediante ecuaciones de Shomate, National Institute of Standards and Technology, consultado 2025.
+		
+		\bibitem{NISTH2O}
+		NIST Chemistry WebBook, ficha de \(\mathrm{H_2O}\) (vapor): calor específico y entalpía mediante ecuaciones de Shomate, National Institute of Standards and Technology, consultado 2025.
+		
+		\bibitem{Paliva2022}
+		J.~Kolaitis, et al., ``Determination of Higher Heating Value by Calculation based on Elemental Analysis'', \emph{Paliva}, vol.~14 (2022), pp.~8--20. Incluye la formulación histórica de la ecuación de Dulong en unidades SI.
+		
+		\bibitem{ASHRAEPsychro}
+		R.~Novoselac, ``Psychrometrics'', notas de clase ARE~383, University of Texas at Austin, 2002. Introduce la relación de humedad \(W = 0{,}62198\,P_w/(P-P_w)\) y las definiciones de humedad relativa y temperatura de rocío.
+		
+		\bibitem{EngToolboxHum}
+		Engineering ToolBox, ``Humidity Ratio of Air'', recurso en línea, \url{https://www.engineeringtoolbox.com/humidity-ratio-air-d_686.html}, acceso 2025.
+		
+	\end{thebibliography}
+	
+\end{document}

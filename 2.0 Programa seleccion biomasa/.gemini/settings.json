@@ -1,0 +1,8 @@
+{
+  "ui": {
+    "footer": {
+      "hideSandboxStatus": true
+    },
+    "showModelInfoInChat": true
+  }
+}

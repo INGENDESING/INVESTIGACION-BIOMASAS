@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DML Ingenieros - Sistema de Cálculo Energético de Biomasa</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Corporate Style -->
+    <link rel="stylesheet" href="css/bancolombia-style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Corporativo -->
+    <header class="corporate-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div>
+                    <div class="brand-name">DML Ingenieros</div>
+                    <div class="brand-subtitle">Sistema de Cálculo Energético de Biomasa</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="alert('Función de exportación PDF')">
+                    <i class="fas fa-file-pdf"></i>
+                    Exportar PDF
+                </button>
+                <button class="btn btn-outline" onclick="alert('Función de exportación Excel')">
+                    <i class="fas fa-file-excel"></i>
+                    Exportar Excel
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="corporate-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-item active" onclick="showSection('input', event)">
+                <i class="fas fa-calculator"></i> Datos de Entrada
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('results', event)">
+                <i class="fas fa-chart-line"></i> Resultados
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Input Section -->
+        <section id="inputSection" class="content-section">
+            <div class="corporate-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-sliders-h"></i>
+                        Configuración del Sistema
+                    </h2>
+                    <span class="card-badge">Información Requerida</span>
+                </div>
+
+                <form id="calculationForm">
+                    <!-- Project Information -->
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-project-diagram"></i>
+                                Información del Proyecto
+                            </h3>
+                            <div class="form-group">
+                                <label class="form-label">Código del Proyecto</label>
+                                <input type="text" id="projectCode" class="form-input" value="BIO-2024-001" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Analista Responsable</label>
+                                <input type="text" id="analyst" class="form-input" placeholder="Nombre del analista" required>
+                            </div>
+                        </div>
+
+                        <!-- Biomass Configuration -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-leaf"></i>
+                                Configuración de Biomasa
+                            </h3>
+                            <div class="form-group">
+                                <label class="form-label">Tipo de Biomasa</label>
+                                <select id="biomassType" class="form-select">
+                                    <option value="bagazo">Bagazo de Caña</option>
+                                    <option value="madera">Madera</option>
+                                    <option value="cascara">Cascarilla de Arroz</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Flujo de Biomasa (kg/hora)</label>
+                                <input type="number" id="flowRate" class="form-input" value="1500" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Conditions -->
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-cloud"></i>
+                                Condiciones Ambientales
+                            </h3>
+                            <div class="form-group">
+                                <label class="form-label">Altura (m.s.n.m.)</label>
+                                <input type="number" id="altitude" class="form-input" value="2640">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Temperatura Ambiente (°C)</label>
+                                <input type="number" id="temperature" class="form-input" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Humedad Relativa (%)</label>
+                                <input type="number" id="humidity" class="form-input" value="75">
+                            </div>
+                        </div>
+
+                        <!-- Operational Parameters -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-cog"></i>
+                                Parámetros Operacionales
+                            </h3>
+                            <div class="form-group">
+                                <label class="form-label">Eficiencia del Horno (%)</label>
+                                <input type="number" id="furnaceEfficiency" class="form-input" value="90" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Aire en Exceso (%)</label>
+                                <input type="number" id="excessAir" class="form-input" value="30">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">PCI Reportado (kJ/kg)</label>
+                                <input type="number" id="pci" class="form-input" value="11367">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="button-group" style="margin-top: 3rem;">
+                        <button type="button" class="btn btn-primary" onclick="calculate()">
+                            <i class="fas fa-calculator"></i>
+                            Calcular
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-redo"></i>
+                            Limpiar
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="loadDefaults()">
+                            <i class="fas fa-save"></i>
+                            Valores por Defecto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="content-section hidden">
+            <!-- Alert -->
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                Cálculo realizado exitosamente
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="results-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: rgba(0, 51, 160, 0.1); color: var(--primary-blue);">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="metric-value">15.25 MW</div>
+                    <div class="metric-label">Potencia Térmica</div>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 12.5%
+                    </span>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: rgba(0, 200, 83, 0.1); color: var(--success);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-value">87.3%</div>
+                    <div class="metric-label">Eficiencia Térmica</div>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 5.2%
+                    </span>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: rgba(255, 109, 0, 0.1); color: var(--warning);">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="metric-value">845°C</div>
+                    <div class="metric-label">Temperatura de Salida</div>
+                    <span class="metric-change negative">
+                        <i class="fas fa-arrow-down"></i> 2.1%
+                    </span>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-card-header" style="background: var(--primary-blue);">
+                        <i class="fas fa-fire"></i>
+                        <span class="result-card-title">Resultados Principales</span>
+                    </div>
+                    <div class="result-card-body">
+                        <div class="result-item">
+                            <span class="result-label">Potencia Generada</span>
+                            <span class="result-value">15.25 MW</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Flujo de Aire</span>
+                            <span class="result-value">12.45 m³/s</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Consumo de Biomasa</span>
+                            <span class="result-value">1500 kg/h</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Relación Aire/Combustible</span>
+                            <span class="result-value">8.5:1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-card-header" style="background: var(--success);">
+                        <i class="fas fa-wind"></i>
+                        <span class="result-card-title">Composición de Gases</span>
+                    </div>
+                    <div class="result-card-body">
+                        <div class="result-item">
+                            <span class="result-label">CO₂</span>
+                            <span class="result-value">14.8%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">O₂</span>
+                            <span class="result-value">5.2%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">N₂</span>
+                            <span class="result-value">75.3%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">H₂O</span>
+                            <span class="result-value">4.7%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-card-header" style="background: var(--warning);">
+                        <i class="fas fa-smog"></i>
+                        <span class="result-card-title">Emisiones</span>
+                    </div>
+                    <div class="result-card-body">
+                        <div class="result-item">
+                            <span class="result-label">NOx</span>
+                            <span class="result-value">185 mg/Nm³</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">SOx</span>
+                            <span class="result-value">45 mg/Nm³</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">CO</span>
+                            <span class="result-value">95 mg/Nm³</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Material Particulado</span>
+                            <span class="result-value">25 mg/Nm³</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Table -->
+            <div class="corporate-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-table"></i>
+                        Tabla Detallada de Resultados
+                    </h3>
+                </div>
+                <table class="corporate-table">
+                    <thead>
+                        <tr>
+                            <th>Parámetro</th>
+                            <th>Valor</th>
+                            <th>Unidad</th>
+                            <th>Referencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Potencia Térmica Útil</td>
+                            <td>15.25</td>
+                            <td>MW</td>
+                            <td>Diseño</td>
+                        </tr>
+                        <tr>
+                            <td>Temperatura Adiabática de Llama</td>
+                            <td>1987</td>
+                            <td>°C</td>
+                            <td>Calculada</td>
+                        </tr>
+                        <tr>
+                            <td>Flujo Másico de Gases</td>
+                            <td>17.85</td>
+                            <td>kg/s</td>
+                            <td>Calculado</td>
+                        </tr>
+                        <tr>
+                            <td>Pérdidas por Radiación</td>
+                            <td>0.75</td>
+                            <td>MW</td>
+                            <td>5.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Pérdidas por Chimenea</td>
+                            <td>1.82</td>
+                            <td>MW</td>
+                            <td>12.0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Back Button -->
+            <div class="button-group" style="margin-top: 2rem;">
+                <button type="button" class="btn btn-outline" onclick="showSection('input', event)">
+                    <i class="fas fa-arrow-left"></i>
+                    Volver a Datos
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Corporativo -->
+    <footer class="corporate-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Sobre DML Ingenieros</h3>
+                    <p style="color: var(--gray-400); margin-bottom: var(--spacing-lg);">
+                        Líderes en soluciones de ingeniería energética y cálculo termodinámico de sistemas de biomasa.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="#">Análisis Termodinámico</a></li>
+                        <li><a href="#">Optimización Energética</a></li>
+                        <li><a href="#">Consultoría Ambiental</a></li>
+                        <li><a href="#">Estudios de Viabilidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li style="color: var(--gray-400);">
+                            <i class="fas fa-envelope"></i> info@dmlingenieros.com
+                        </li>
+                        <li style="color: var(--gray-400);">
+                            <i class="fas fa-phone"></i> +57 1 234 5678
+                        </li>
+                        <li style="color: var(--gray-400);">
+                            <i class="fas fa-map-marker-alt"></i> Bogotá, Colombia
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DML Ingenieros Consultores. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>Procesando cálculos...</p>
+        </div>
+    </div>
+
+    <style>
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-container {
+            text-align: center;
+        }
+
+        .loading-container p {
+            margin-top: var(--spacing-lg);
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+    </style>
+
+    <script>
+        // Navigation
+        function showSection(section, event) {
+            if (event) event.preventDefault();
+
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.add('hidden');
+            });
+
+            // Remove active from nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(section + 'Section').classList.remove('hidden');
+
+            // Add active to clicked nav
+            const navItem = document.querySelector(`.nav-item[onclick*="${section}"]`);
+            if (navItem) navItem.classList.add('active');
+        }
+
+        // Calculate function (simulated)
+        function calculate() {
+            // Show loading
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            // Simulate API call
+            setTimeout(() => {
+                // Hide loading
+                document.getElementById('loadingOverlay').classList.add('hidden');
+
+                // Show results section
+                showSection('results');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('calculationForm').reset();
+        }
+
+        // Load defaults
+        function loadDefaults() {
+            document.getElementById('projectCode').value = 'BIO-2024-001';
+            document.getElementById('flowRate').value = '1500';
+            document.getElementById('altitude').value = '2640';
+            document.getElementById('temperature').value = '15';
+            document.getElementById('humidity').value = '75';
+            document.getElementById('furnaceEfficiency').value = '90';
+            document.getElementById('excessAir').value = '30';
+            document.getElementById('pci').value = '11367';
+        }
+    </script>
+</body>
+</html>

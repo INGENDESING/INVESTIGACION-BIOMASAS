@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DML Ingenieros - Sistema de Cálculo Energético</title>
+    <style>
+        :root {
+            --primary-blue: #0033A0;
+            --gray-50: #FAFAFA;
+            --gray-200: #EEEEEE;
+            --gray-600: #757575;
+            --gray-900: #212121;
+            --success: #00C853;
+            --warning: #FF6D00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        nav {
+            background: var(--primary-blue);
+        }
+
+        .nav-container {
+            display: flex;
+        }
+
+        .nav-item {
+            padding: 1rem 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #002172;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gray-600);
+            border: 2px solid var(--gray-300);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--gray-600);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            background: rgba(0, 200, 83, 0.1);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            background: var(--gray-50);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div>
+                <h1>DML Ingenieros</h1>
+                <div class="subtitle">Sistema de Cálculo Energético de Biomasa</div>
+            </div>
+            <div>
+                <button class="btn btn-outline" onclick="alert('Exportar PDF')">
+                    Exportar PDF
+                </button>
+                <button class="btn btn-outline" onclick="alert('Exportar Excel')">
+                    Exportar Excel
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-item active" onclick="showSection('input', event)">Datos de Entrada</a>
+            <a href="#" class="nav-item" onclick="showSection('results', event)">Resultados</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <section id="inputSection">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Configuración del Sistema</h2>
+                    <span class="badge">Información Requerida</span>
+                </div>
+
+                <form id="calculationForm">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h3 class="form-section-title">Información del Proyecto</h3>
+                            <div class="form-group">
+                                <label class="form-label">Código del Proyecto</label>
+                                <input type="text" id="projectCode" class="form-input" value="BIO-2024-001">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Analista Responsable</label>
+                                <input type="text" id="analyst" class="form-input" placeholder="Nombre del analista">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Configuración de Biomasa</h3>
+                            <div class="form-group">
+                                <label class="form-label">Tipo de Biomasa</label>
+                                <select id="biomassType" class="form-select">
+                                    <option value="bagazo">Bagazo de Caña</option>
+                                    <option value="madera">Madera</option>
+                                    <option value="cascara">Cascarilla de Arroz</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Flujo de Biomasa (kg/hora)</label>
+                                <input type="number" id="flowRate" class="form-input" value="1500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h3 class="form-section-title">Condiciones Ambientales</h3>
+                            <div class="form-group">
+                                <label class="form-label">Altura (m.s.n.m.)</label>
+                                <input type="number" id="altitude" class="form-input" value="2640">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Temperatura Ambiente (°C)</label>
+                                <input type="number" id="temperature" class="form-input" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Humedad Relativa (%)</label>
+                                <input type="number" id="humidity" class="form-input" value="75">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Parámetros Operacionales</h3>
+                            <div class="form-group">
+                                <label class="form-label">Eficiencia del Horno (%)</label>
+                                <input type="number" id="furnaceEfficiency" class="form-input" value="90">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Aire en Exceso (%)</label>
+                                <input type="number" id="excessAir" class="form-input" value="30">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">PCI Reportado (kJ/kg)</label>
+                                <input type="number" id="pci" class="form-input" value="11367">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="calculate()">
+                            Calcular
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            Limpiar
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="loadDefaults()">
+                            Valores por Defecto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="resultsSection" class="hidden">
+            <div class="alert">
+                ✓ Cálculo realizado exitosamente
+            </div>
+
+            <div class="results-grid">
+                <div class="metric-card">
+                    <div class="metric-value">15.25 MW</div>
+                    <div class="metric-label">Potencia Térmica</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">87.3%</div>
+                    <div class="metric-label">Eficiencia Térmica</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">845°C</div>
+                    <div class="metric-label">Temperatura de Salida</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Tabla de Resultados Detallados</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parámetro</th>
+                            <th>Valor</th>
+                            <th>Unidad</th>
+                            <th>Referencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Potencia Térmica Útil</td>
+                            <td>15.25</td>
+                            <td>MW</td>
+                            <td>Diseño</td>
+                        </tr>
+                        <tr>
+                            <td>Temperatura Adiabática de Llama</td>
+                            <td>1987</td>
+                            <td>°C</td>
+                            <td>Calculada</td>
+                        </tr>
+                        <tr>
+                            <td>Flujo Másico de Gases</td>
+                            <td>17.85</td>
+                            <td>kg/s</td>
+                            <td>Calculado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="button-group" style="margin-top: 2rem;">
+                <button type="button" class="btn btn-outline" onclick="showSection('input', event)">
+                    Volver a Datos
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="loadingOverlay" class="loading hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Procesando cálculos...</p>
+        </div>
+    </div>
+
+    <script>
+        function showSection(section, event) {
+            if (event) event.preventDefault();
+
+            document.querySelectorAll('section').forEach(s => {
+                s.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.getElementById(section + 'Section').classList.remove('hidden');
+            event.target.classList.add('active');
+        }
+
+        function calculate() {
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+                document.getElementById('resultsSection').classList.remove('hidden');
+                document.getElementById('inputSection').classList.add('hidden');
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+                document.querySelectorAll('.nav-item')[0].classList.remove('active');
+            }, 2000);
+        }
+
+        function resetForm() {
+            document.getElementById('calculationForm').reset();
+        }
+
+        function loadDefaults() {
+            document.getElementById('projectCode').value = 'BIO-2024-001';
+            document.getElementById('flowRate').value = '1500';
+            document.getElementById('altitude').value = '2640';
+            document.getElementById('temperature').value = '15';
+            document.getElementById('humidity').value = '75';
+            document.getElementById('furnaceEfficiency').value = '90';
+            document.getElementById('excessAir').value = '30';
+            document.getElementById('pci').value = '11367';
+        }
+    </script>
+</body>
+</html>

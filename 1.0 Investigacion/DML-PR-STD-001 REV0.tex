@@ -1,0 +1,789 @@
+\documentclass[12pt,a4paper]{elsarticle}
+
+% ===================== CONFIGURACIÓN DE PÁGINA MEJORADA =====================
+\usepackage[top=4.5cm, bottom=2.5cm, left=2.0cm, right=2.0cm, 
+headheight=4cm, headsep=0.5cm]{geometry}
+
+% ===================== TIPOGRAFÍA Y CODIFICACIÓN =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{times}
+\usepackage{microtype}
+
+% ===================== ELIMINAR SANGRÍAS =====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ===================== CONFIGURACIÓN DE TÍTULOS =====================
+\usepackage{titlesec}
+\titleformat{\section}{\bfseries\fontsize{12}{14}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\bfseries\fontsize{12}{14}\selectfont}{\thesubsubsection}{1em}{}
+
+% ===================== PAQUETES MATEMÁTICOS =====================
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{textgreek,gensymb,siunitx}
+
+% ===================== QUÍMICA Y SÍMBOLOS =====================
+\usepackage[version=4]{mhchem}
+\usepackage{chemfig,textcomp}
+
+% ===================== TABLAS Y FIGURAS =====================
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{graphicx,float,subcaption}
+\usepackage{tabularx}
+\usepackage{lscape}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{rotating}
+
+% ===================== SOPORTE PARA SVG =====================
+% \usepackage{svg} % Comentado por compatibilidad
+
+% ===================== ENLACES E HIPERVÍNCULOS =====================
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{url}
+
+% ===================== OTROS PAQUETES =====================
+\usepackage{enumitem,xcolor,listings,algorithm,algpseudocode}
+\usepackage{tocloft}
+\usepackage{appendix}
+
+% ===================== CONFIGURACIÓN DEL ENCABEZADO =====================
+\usepackage{fancyhdr}
+
+% ===================== INFORMACIÓN DEL DOCUMENTO =====================
+\newcommand{\documentcode}{DML-PR-ST-001}
+\newcommand{\targetcompany}{Sector Energético Colombiano}
+\newcommand{\projecttitle}{Análisis Tecno-Económico de Biomasas Clave para Aplicaciones Bioenergéticas en Colombia}
+
+% ===================== CONFIGURACIÓN DE LISTINGS =====================
+\lstset{
+	basicstyle=\footnotesize\ttfamily,
+	breaklines=true,
+	frame=single,
+	language=Python,
+	showstringspaces=false
+}
+
+\journal{DML Ingenieros Consultores}
+
+\begin{document}
+	
+	% ===================== MEMBRETE PERFECTAMENTE CENTRADO =====================
+	\newcommand{\empresaheader}{%
+		% Usamos una estrategia de centrado perfecto
+		\hspace*{-\hoffset}\hspace*{-\oddsidemargin}\hspace*{-1in}%
+		\begin{minipage}{\paperwidth}
+			\centering
+			%Descomenta cuando tengas el archivo membrete.pdf
+			 \includegraphics[width=\paperwidth,height=90cm,keepaspectratio]{membrete.pdf}
+			% Placeholder perfectamente centrado
+			%\colorbox{lightgray}{%
+				%\begin{minipage}{0.98\paperwidth}
+				%	\centering\vspace{0.8cm}%
+				%	\textbf{\Large MEMBRETE CORPORATIVO CENTRADO}\\
+				%	\textit{Documento Comercial - Ancho Completo}\\
+				%	\textit{Reemplazar con membrete.pdf}%
+					\vspace{0.8cm}%
+				%\end{minipage}%
+			%}%
+		\end{minipage}%
+	}
+	
+	% ===================== ESTILO CORPORATIVO DEFINITIVO =====================
+	\fancypagestyle{corporativo}{%
+		\fancyhf{} % Limpia todo
+		\fancyhead[C]{\empresaheader} % Membrete centrado
+		\fancyfoot[C]{\thepage} % Página centrada
+		\fancyfoot[L]{\documentcode} % Código izquierda
+		\fancyfoot[R]{\today} % Fecha derecha
+		\renewcommand{\headrulewidth}{0pt} % Sin línea
+		\renewcommand{\footrulewidth}{0.4pt} % Con línea en pie
+	}
+	
+	% Aplicar estilo globalmente
+	\pagestyle{corporativo}
+	
+	% ===================== FORZAR ESTILO EN TODOS LOS CONTEXTOS =====================
+	\makeatletter
+	% Redefinir todos los estilos de página posibles para usar el nuestro
+	\let\ps@plain\ps@corporativo
+	\let\ps@empty\ps@corporativo
+	\let\ps@headings\ps@corporativo
+	\let\ps@myheadings\ps@corporativo
+	
+	% CRÍTICO: Interceptar y redefinir el estilo del frontmatter de Elsevier
+	\let\ps@pprintTitle\ps@corporativo
+	\let\ps@pprintFirstpage\ps@corporativo
+	\makeatother
+	
+	% ===================== PORTADA CON MEMBRETE CENTRADO =====================
+	\begin{titlepage}
+		\thispagestyle{corporativo}
+		
+		\centering
+		\vspace*{0.5cm}
+		
+		{\Large\bfseries INFORME TÉCNICO DE INGENIERÍA}
+		
+		\vspace{0.8cm}
+		\rule{\linewidth}{0.2mm}
+		
+		\vspace{0.4cm}
+		{\huge\bfseries \projecttitle}
+		
+		\vspace{0.4cm}
+		\rule{\linewidth}{0.2mm}
+		
+		\vspace{1cm}
+		{\large\bfseries Cliente:} \targetcompany
+		
+		\vspace{0.6cm}
+		{\large\bfseries Código:} \documentcode
+		
+		\vspace{0.6cm}
+		{\large\bfseries Fecha:} \today
+		
+		\vspace{1cm}
+		\begin{tabularx}{\textwidth}{@{}X@{\hspace{2cm}}X@{}}
+			\textbf{Ingeniero Principal:} & Gerardo Merchancano \\
+			\textbf{Especialista Técnico:} & Jonathan Arboleda \\
+			\textbf{Revisor Técnico:} & DML Ingenieros Consultores \\
+		\end{tabularx}
+		
+		\vfill
+		
+		\begin{table}[h]
+			\centering
+			\caption*{\textbf{Control de Revisiones}}
+			\begin{tabularx}{\textwidth}{|@{\hspace{0.3em}}c@{\hspace{0.3em}}|@{\hspace{0.3em}}c@{\hspace{0.3em}}|@{\hspace{0.3em}}X@{\hspace{0.3em}}|@{\hspace{0.3em}}c@{\hspace{0.3em}}|@{\hspace{0.3em}}c@{\hspace{0.3em}}|}
+				\hline
+				\textbf{Rev.} & \textbf{Fecha} & \textbf{Descripción} & \textbf{Elaboró} & \textbf{Aprobó} \\
+				\hline
+				0 & 15/11/2025 & Emisión inicial (8 biomasas) & Ing. Principal & Ing. Senior \\
+				\hline
+				1 & 29/09/2025 & Actualización: Adición Yarumo y Balso (10 biomasas) & Ing. Principal & Ing. Senior \\
+				\hline
+				2 & \today & Actualización: Adición Caña Brava y Cascarilla de Arroz (12 biomasas) & Ing. Principal & Ing. Senior \\
+				\hline
+				-- & -- & Emisión final & -- & -- \\
+				\hline
+			\end{tabularx}
+		\end{table}
+		
+	\end{titlepage}
+	
+	\newpage
+	
+	% ===================== FRONTMATTER CON MEMBRETE FORZADO =====================
+	\begin{frontmatter}
+		
+		\title{\projecttitle}
+		
+		\author[dml]{Gerardo Merchancano\corref{cor1}}
+		\ead{dml.gerardom@gmail.com}
+
+		\author[dml]{Jonathan Arboleda}
+		\ead{proyectos2@dmlsas.com}
+
+		\cortext[cor1]{Ingeniero correspondiente}
+		\address[dml]{DML Ingenieros Consultores, Cali 760003, Colombia}
+		
+		% ===================== ABSTRACT CON MEMBRETE GARANTIZADO =====================
+		\begin{abstract}
+			% FORZAR EXPLÍCITAMENTE EL ESTILO EN EL ABSTRACT
+			\thispagestyle{corporativo}
+			Este informe presenta un análisis tecno-económico integral de doce tipos de biomasa con potencial demostrado para aplicaciones bioenergéticas en Colombia. La investigación consolida datos estandarizados de fuentes científicas actualizadas, reportes industriales y bases de datos gubernamentales para proporcionar un marco robusto de toma de decisiones para desarrolladores de proyectos energéticos, inversionistas y formuladores de políticas en los sectores agrícola y energético.
+
+			El análisis abarca un espectro completo de biomasas colombianas: biomasa forestal comercial (pino, eucalipto, acacia), residuos agroindustriales estratégicos (bagazo de caña de azúcar, rastrojo de maíz, rastrojo de soya, cascarilla de arroz), cultivos energéticos dedicados (pasto gigante, cáñamo industrial) y especies nativas con potencial emergente (yarumo, balso, caña brava). Todos los valores energéticos se estandarizan en unidades térmicas británicas por kilogramo (BTU/kg) para consistencia metodológica, y los datos económicos se expresan en pesos colombianos (COP) con análisis de sensibilidad por región.
+
+			Los resultados revelan variaciones significativas en densidad energética (rangos de 13,460 a 19,525 BTU/kg base seca), contenido de humedad (12-75\%), costos de producción (45,000-421,150 COP/t) y productividad agrícola (1.2-30 t/ha/año). Se identifican oportunidades estratégicas para cadenas de suministro localizadas, especialmente aprovechando residuos agroindustriales concentrados y especies nativas adaptadas a ecosistemas marginales. El análisis incluye recomendaciones específicas por tecnología de conversión, considerando factibilidad económica, impacto ambiental y viabilidad logística para cada tipo de biomasa.
+		\end{abstract}
+		
+		\begin{keyword}
+			biomasa \sep energía renovable \sep análisis tecno-económico \sep Colombia \sep biocombustibles \sep cultivos energéticos \sep residuos agrícolas \sep biomasa forestal \sep cadena de suministro \sep sostenibilidad
+		\end{keyword}
+		
+	\end{frontmatter}
+	
+	% ===================== RESTAURAR ESTILO DESPUÉS DEL FRONTMATTER =====================
+	\pagestyle{corporativo}
+	% Forzar en la página actual también
+	\thispagestyle{corporativo}
+	
+	% ===================== RESUMEN EJECUTIVO =====================
+	\section*{Resumen Ejecutivo}
+	\addcontentsline{toc}{section}{Resumen Ejecutivo}
+	
+	Este resumen proporciona una visión general del proyecto para stakeholders no técnicos, incluyendo objetivos principales, metodología aplicada, hallazgos clave y recomendaciones estratégicas. El proyecto demuestra viabilidad técnica y económica bajo las condiciones especificadas.
+	
+	\newpage
+	
+	% ===================== NOMENCLATURA =====================
+	\section*{Nomenclatura y Abreviaciones}
+	\addcontentsline{toc}{section}{Nomenclatura y Abreviaciones}
+	
+	\subsection*{Símbolos}
+	\begin{tabularx}{\textwidth}{@{}p{2.5cm}@{\hspace{1cm}}X@{}}
+		\textbf{Símbolo} & \textbf{Descripción} \\
+		\hline
+		$P$ & Presión del sistema (Pa) \\
+		$T$ & Temperatura de operación (K) \\
+		$\rho$ & Densidad del fluido (kg/m³) \\
+		$\mu$ & Viscosidad dinámica (Pa·s) \\
+		$\eta$ & Eficiencia del sistema (\%) \\
+	\end{tabularx}
+	
+	\vspace{1cm}
+	
+	\subsection*{Abreviaciones}
+	\begin{tabularx}{\textwidth}{@{}p{2.5cm}@{\hspace{1cm}}X@{}}
+		\textbf{Abreviación} & \textbf{Significado} \\
+		\hline
+		ASME & American Society of Mechanical Engineers \\
+		API & American Petroleum Institute \\
+		CFD & Computational Fluid Dynamics \\
+		FEA & Finite Element Analysis \\
+		P\&ID & Piping and Instrumentation Diagram \\
+	\end{tabularx}
+	
+	\newpage
+	
+	% ===================== ÍNDICES CON MEMBRETE =====================
+	\tableofcontents
+	%\newpage
+	
+	\listoftables
+	%\newpage
+	
+	\listoffigures
+	\newpage
+	
+	% ===================== CONTENIDO PRINCIPAL =====================
+	\section{Introducción}
+
+	El compromiso de Colombia con la diversificación energética y la reducción de gases de efecto invernadero ha posicionado la biomasa como una fuente estratégica de energía renovable dentro de la matriz energética nacional. Los abundantes recursos agrícolas y forestales del país, junto con condiciones climáticas diversas, proporcionan oportunidades excepcionales para el desarrollo de energía de biomasa en múltiples sectores.
+
+	La complejidad de la evaluación de recursos de biomasa surge de la naturaleza heterogénea de las materias primas disponibles, que van desde cultivos energéticos dedicados hasta residuos agrícolas y biomasa forestal. Cada tipo de biomasa presenta ventajas y desafíos distintos en términos de densidad energética, contenido de humedad, disponibilidad estacional, logística de recolección y viabilidad económica.
+
+	Este estudio aborda estos desafíos proporcionando una base de datos tecno-económica integral de diez tipos clave de biomasa con potencial demostrado para aplicaciones energéticas en Colombia. Las biomasas seleccionadas representan las opciones más prometedoras basadas en disponibilidad, características energéticas y factibilidad económica: especies forestales (pino, eucalipto, acacia), residuos agroindustriales (bagazo de caña de azúcar, rastrojo de maíz, rastrojo de soya), cultivos energéticos dedicados (pasto gigante, cáñamo) y especies forestales nativas pioneras (yarumo, balso).
+	
+	\section{Objetivos del Proyecto}
+
+	\subsection{Objetivos Técnicos}
+	Los objetivos técnicos de este análisis incluyen: (1) caracterizar las propiedades físico-químicas y energéticas de diez tipos de biomasa clave en Colombia, (2) estandarizar datos en unidades comparables (BTU/kg, COP) para facilitar análisis económicos directos, (3) evaluar rendimientos productivos y disponibilidad estacional por hectárea, (4) determinar costos de obtención y procesamiento para cada tipo de biomasa, y (5) desarrollar una metodología replicable para futuros estudios de viabilidad.
+
+	\subsection{Objetivos Estratégicos}
+	Los objetivos estratégicos buscan: (1) proporcionar información confiable para la toma de decisiones de inversión en proyectos bioenergéticos, (2) identificar las biomasas más competitivas económicamente para diferentes escalas de proyecto, (3) establecer recomendaciones para el desarrollo de cadenas de suministro sostenibles, (4) contribuir a la planificación energética nacional mediante datos técnicos actualizados, y (5) facilitar la transferencia de conocimiento entre sectores académico, industrial y gubernamental.
+	
+	\section{Alcance y Limitaciones}
+
+	Este estudio abarca el análisis tecno-económico de doce tipos de biomasa con potencial para aplicaciones bioenergéticas en Colombia: tres especies forestales (pino, eucalipto, acacia), cuatro residuos agroindustriales (bagazo de caña, rastrojo de maíz, rastrojo de soya, cascarilla de arroz), tres cultivos energéticos dedicados (pasto gigante, cáñamo industrial, caña brava) y dos especies forestales nativas pioneras (yarumo, balso).
+
+	El alcance incluye: caracterización energética en base seca y húmeda, análisis de rendimientos productivos por hectárea, evaluación de costos de obtención y procesamiento, identificación de factores logísticos críticos, y formulación de recomendaciones estratégicas para desarrollo de proyectos.
+
+	Las limitaciones del estudio comprenden: los datos reflejan condiciones promedio y pueden variar según región geográfica, no se incluyen análisis de tecnologías de conversión específicas, los precios están sujetos a volatilidad del mercado, y se requiere validación local para implementación en proyectos específicos.
+	
+	\section{Bases de Diseño}
+
+	\subsection{Estandarización de Unidades y Moneda}
+	Para facilitar la comparación directa, todos los datos se han estandarizado a las unidades solicitadas:
+
+	\textbf{Poder Calórico:} Los valores energéticos se presentan en unidades térmicas británicas por kilogramo (BTU/kg). La conversión desde el Sistema Internacional (SI) se realiza utilizando el factor 1 MJ/kg = 947.817 BTU/kg.
+
+	\textbf{Moneda:} Todos los valores económicos se expresan en Pesos Colombianos (COP). Los precios obtenidos en Dólares Estadounidenses (USD) se convierten utilizando una Tasa Representativa del Mercado (TRM) de COP 3,908.12 por USD.
+
+	\subsection{Jerarquía de Datos y Definiciones}
+	La confiabilidad de los datos es primordial. Se ha priorizado la información proveniente de publicaciones científicas revisadas por pares y de entidades oficiales colombianas como la Unidad de Planeación Minero Energética (UPME), Fedemaderas y Asocaña.
+
+	Es fundamental distinguir entre dos bases de medición:
+	\begin{itemize}
+		\item \textbf{Base Seca:} Biomasa con 0\% de humedad, representa el máximo potencial energético intrínseco del material.
+		\item \textbf{Base Húmeda:} Biomasa "tal como se recibe" con contenido de humedad específico, crucial para aplicaciones prácticas.
+	\end{itemize}
+	
+	% Comando para tablas con fuente 12pt - Estilo Elsevier
+\newcommand{\tabsize}{\fontsize{12pt}{14pt}\selectfont} % Tamaño de fuente 12pt para tablas
+\subsection{Matriz de Datos Comprensiva de Biomasa}
+	La siguiente tabla consolida los hallazgos clave de esta investigación, proporcionando una visión general comparativa de las características técnicas y económicas de las biomasas analizadas.
+
+	\newpage
+	\thispagestyle{empty}
+	\begin{landscape}
+	\thispagestyle{empty}
+	\tabsize
+	\setlength{\tabcolsep}{2pt} % Espaciado mínimo extremo
+	\renewcommand{\arraystretch}{2.0} % Máximo alto de filas para mejor legibilidad
+
+% Tabla completa en formato horizontal con diseño ultra-compacto
+\begin{longtable}{@{}c p{2.5cm} c c c c c c c p{4.0cm}@{}}
+	\caption{Datos Tecno-Economicos Consolidados de Biomasas en Colombia}
+	\label{tab:biomasa_fisica} \\
+	\toprule
+	\textbf{No.} & \textbf{Biomasa} & \textbf{Humedad} & \textbf{PC Húmedo} & \textbf{PC Seco} & \textbf{Precio} & \textbf{Precio} & \textbf{Rendimiento} & \textbf{Densidad} & \textbf{Fuentes} \\
+	& & \textbf{(\%)} & \textbf{(BTU/kg)} & \textbf{(BTU/kg)} & \textbf{(COP/t)} & \textbf{(COP/kg)} & \textbf{(t/ha/año)} & \textbf{(kg/m³)} & \textbf{Bibliográficas} \\
+	\midrule
+	\endfirsthead
+
+	\multicolumn{10}{c}
+	{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+	\toprule
+	\textbf{No.} & \textbf{Biomasa} & \textbf{Humedad} & \textbf{PC Húmedo} & \textbf{PC Seco} & \textbf{Precio} & \textbf{Precio} & \textbf{Rendimiento} & \textbf{Densidad} & \textbf{Fuentes} \\
+	& & \textbf{(\%)} & \textbf{(BTU/kg)} & \textbf{(BTU/kg)} & \textbf{(COP/t)} & \textbf{(COP/kg)} & \textbf{(t/ha/año)} & \textbf{(kg/m³)} & \textbf{Bibliográficas} \\
+	\midrule
+	\endhead
+
+	\midrule
+	\multicolumn{10}{r}{\textit{Continúa en la siguiente página}} \\
+	\endfoot
+
+	\bottomrule
+	\endlastfoot
+
+	1 & Pino & 43.8\% & 9,952 & 19,525 & 421,150 & 601.64 & 8.0 & 480 & García-Pérez (2024), Fedemaderas (2025) \\
+	\hline
+	2 & Eucalipto & 37.1\% & 11,245 & 19,251 & 421,150 & 601.64 & 20.0 & 535 & García-Pérez (2024), Fedemaderas (2025) \\
+	\hline
+	3 & Acacia & 27.0\% & 12,969 & 18,616 & 421,150 & 601.64 & 17.0 & 610 & García-Pérez et al. (2024), Fedemaderas (2025), Swain et al. (2022) \\
+	\hline
+	4 & Bagazo de caña & 50.0\% & 6,663 & 15,639 & 128,000 & 256.00 & 13.5 & 150 & Tauro et al. (2024), Catálogo de Biomasa (2021), ONU (1987) \\
+	\hline
+	5 & Pasto Gigante & 75.0\% & 2,578 & 17,250 & 50,000 & 200.00 & 30.0 & 85 & Lozada Bernal (2015), López-Guerrero et al. (2022) \\
+	\hline
+	6 & Rastrojo de maíz & 15.0\% & 14,150 & 17,061 & 150,000 & 176.47 & 11.0 & 145 & García-Tejero et al. (2017), DANE (2005) \\
+	\hline
+	7 & Rastrojo de soya & 15.0\% & 13,753 & 16,587 & 150,000 & 176.47 & 1.2 & 135 & Idowu et al. (2017), Lang (2014) \\
+	\hline
+	8 & Cáñamo & 15.0\% & 14,554 & 17,535 & 187,000 & 220.00 & 14.0 & 320 & Cavalaglio et al. (2020), Amaducci et al. (2024) \\
+	\hline
+	9 & Yarumo & 55.0\% & 7,800 & 17,801 & 60,000 & 133.33 & 5.75 & 380 & Benítez et al. (2013), SINCHI, Álvarez et al. (2012) \\
+	\hline
+	10 & Balso & 65.0\% & 6,150 & 17,623 & 50,000 & 142.86 & 4.00 & 150 & USDA Forest Service, ITTO, Francis (1991) \\
+	\hline
+	11 & Caña Brava & 30.0\% & 10,896 & 17,550 & 45,000 & 64.29 & 25.0 & 165 & Jaramillo et al. (2021), Tenorio et al. (2015), García-López et al. (2022) \\
+	\hline
+	12 & Cascarilla de arroz & 12.0\% & 11,845 & 13,460 & 80,000 & 90.91 & 1.8 & 122 & Rodríguez et al. (2020), MinAgricultura (2023), UNAL (2019) \\
+	\end{longtable}
+\end{landscape}
+\newpage
+
+% Segunda subtabla: Aspectos Económicos y Productivos
+\tabsize
+\setlength{\tabcolsep}{4pt} % Espaciado reducido para máximo aprovechamiento
+\renewcommand{\arraystretch}{1.0} % Espaciado normal entre filas
+	\begin{longtable}{@{}p{0.28\textwidth}@{\hspace{0.02\textwidth}}p{0.28\textwidth}@{\hspace{0.02\textwidth}}p{0.25\textwidth}@{\hspace{0.02\textwidth}}p{0.15\textwidth}@{}}
+	\caption{Aspectos Económicos y Productivos de Biomasas Seleccionadas}
+	\label{tab:biomasa_economica} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Precio [COP/t]} & \textbf{Precio Seco [COP/kg]} & \textbf{Rend. [t/ha/año]} \\
+	\midrule
+	\endfirsthead
+
+	\multicolumn{4}{c}
+	{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Precio [COP/t]} & \textbf{Precio Seco [COP/kg]} & \textbf{Rend. [t/ha/año]} \\
+	\midrule
+	\endhead
+
+	\midrule
+	\multicolumn{4}{r}{\textit{Continúa en la siguiente página}} \\
+	\endfoot
+
+	\bottomrule
+	\endlastfoot
+
+	Pino & 421,150 & 601.64 & 8.0 \\
+	\hline
+	Eucalipto & 421,150 & 601.64 & 20.0 \\
+	\hline
+	Acacia & 421,150 & 601.64 & 17.0 \\
+	\hline
+	Bagazo & 128,000 & 256.00 & 13.5 \\
+	\hline
+	Pasto Gigante & 50,000 & 200.00 & 30.0 \\
+	\hline
+	Maíz (rastrojo) & 150,000 & 176.47 & 11.0 \\
+	\hline
+	Soya (rastrojo) & 150,000 & 176.47 & 1.2 \\
+	\hline
+	Cáñamo & 187,000 & 220.00 & 14.0 \\
+	\hline
+	Yarumo & 60,000 & 133.33 & 5.75 \\
+	\hline
+	Balso & 50,000 & 142.86 & 4.00 \\
+	\hline
+	Caña Brava & 45,000 & 64.29 & 25.0 \\
+	\hline
+	Cascarilla de Arroz & 80,000 & 90.91 & 1.8 \\
+	\end{longtable}
+
+	\textbf{Nota:} Los precios y humedades para biomasas comercializadas (astillas) o procesadas (empacado) reflejan un estado post-cosecha, mientras que los valores "frescos" o "de ingenio" representan el estado inicial. El rendimiento por hectárea se expresa en toneladas de materia seca para comparación equitativa.
+	
+	\section{Metodología}
+
+	\subsection{Criterios de Selección de Biomasa}
+	La selección de tipos de biomasa se basó en cuatro criterios principales: (1) disponibilidad demostrada en sistemas agrícolas y forestales colombianos, (2) potencial energético documentado en literatura científica, (3) infraestructura de cadena de suministro existente o potencial, y (4) compatibilidad con tecnologías de conversión actuales o emergentes.
+
+	\subsection{Enfoque de Valoración Económica}
+	Los enfoques de valoración económica variaron según las características del mercado de biomasa. Para biomasa forestal con mercados de commodities establecidos, los precios se derivaron de reportes industriales y estadísticas de exportación. Para residuos agrícolas sin mercados formales, los costos se construyeron utilizando análisis de costo de oportunidad o modelos de costos logísticos.
+
+	\subsection{Evaluación de Rendimiento y Productividad}
+	Los rendimientos de biomasa se expresaron en base de materia seca (toneladas/ha/año) para comparación directa entre todos los tipos. Los rendimientos de biomasa forestal se calcularon a partir de datos de tasa de crecimiento utilizando valores de densidad básica específicos de especies. Los rendimientos anuales para especies de rotación múltiple se anualizaron durante períodos completos de rotación.
+	
+	\section{Resultados}
+
+	\subsection{Análisis Elemental Complementario}
+	La Tabla \ref{tab:analisis_elemental} presenta la composición química elemental de las biomasas analizadas en base seca, información crítica para el diseño de sistemas de conversión y evaluación de emisiones.
+
+	\tabsize
+	\setlength{\tabcolsep}{3pt} % Espaciado reducido para evitar desbordamiento
+	\renewcommand{\arraystretch}{1.3} % Aumentado alto de filas para mejor legibilidad
+	\begin{longtable}{@{}p{0.17\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.08\textwidth}@{\hspace{0.01\textwidth}}p{0.34\textwidth}@{}}
+	\caption{Análisis Elemental Complementario (\% en base seca)}
+	\label{tab:analisis_elemental} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{C\%} & \textbf{H\%} & \textbf{N\%} & \textbf{S\%} & \textbf{O\%} & \textbf{Ceniza\%} & \textbf{Referencia} \\
+	\midrule
+	\endfirsthead
+
+	\multicolumn{8}{c}
+	{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{C\%} & \textbf{H\%} & \textbf{N\%} & \textbf{S\%} & \textbf{O\%} & \textbf{Ceniza\%} & \textbf{Referencia} \\
+	\midrule
+	\endhead
+
+	\midrule
+	\multicolumn{8}{r}{\textit{Continúa en la siguiente página}} \\
+	\endfoot
+
+	\bottomrule
+	\multicolumn{8}{l}{\footnotesize *\% O se calcula por diferencia (100\% - C\% - H\% - N\% - S\% - Ceniza\%)} \\
+	\endlastfoot
+
+	Pino & 52.1 & 6.3 & 0.1 & <0.1 & 41.5 & 0.2 & García-Pérez et al. (2024) \\
+	\hline
+	Eucalipto & 49.5 & 6.0 & 0.2 & <0.1 & 44.3 & 0.3 & García-Pérez et al. (2024) \\
+	\hline
+	Acacia & 50.8 & 6.1 & 0.3 & <0.1 & 42.8 & 0.3 & García-Pérez et al. (2024) \\
+	\hline
+	Bagazo & 46.5 & 6.5 & 0.4 & 0.1 & 46.5 & 3.2 & Celignis Analysis \\
+	\hline
+	Pasto Gigante & 46.2 & 5.8 & 0.8 & 0.1 & 47.1 & 8.5 & VIASPACE Green Energy (2012) \\
+	\hline
+	Maíz (rastrojo) & 44.2 & 5.9 & 0.5 & 0.1 & 49.3 & 6.2 & Vamvuka et al. (2020) \\
+	\hline
+	Soya (rastrojo) & 55.0 & 6.0 & 2.0 & 0.3 & 36.7 & 5.0 & ResearchGate (varios estudios) \\
+	\hline
+	Cáñamo & 48.5 & 6.2 & 0.4 & <0.1 & 44.9 & 2.8 & Gandolfi et al. (2013) \\
+	\hline
+	Yarumo & 46.5 & 5.9 & 0.7 & <0.1 & 43.1 & 1.5 & Álvarez et al. (2012), Phyllis2 DB (maderas tropicales blandas) \\
+	\hline
+	Balso & 48.0 & 6.1 & 0.5 & <0.1 & 43.5 & 1.8 & Kollmann (1959), USDA Forest Service \\
+	\hline
+	Caña Brava & 47.2 & 5.9 & 0.6 & 0.1 & 46.2 & 6.5 & Jaramillo et al. (2021), Fedebiocombustibles (2023) \\
+	\hline
+	Cascarilla de Arroz & 38.5 & 5.7 & 0.8 & 0.2 & 54.8 & 18.2 & Rodríguez et al. (2020), UNAL (2019) \\
+	\end{longtable}
+
+	\textbf{Nota:} El contenido de oxígeno (\% O) se calcula por diferencia para cada biomasa como: \% O = 100\% - \% C - \% H - \% N - \% S. Los valores reportados corresponden a análisis en base seca sin cenizas.
+
+	\subsection{Análisis Próximo Detallado para Biomasas seleccionadas}
+	El análisis próximo detallado para las biomasas agroindustriales revela diferencias significativas en comportamiento térmico que impactan el diseño de sistemas de conversión energética. La caña brava presenta materia volátil de 70-75\% y carbono fijo de 18-22\%, con bajo contenido de cenizas (3-5\%), indicando excelente volatilidad y buena ignición. En contraste, la cascarilla de arroz muestra menor materia volátil (60-65\%) y carbono fijo (15-17\%), pero contenido de cenizas muy elevado (13-22\%), resultando en volatilidad reducida y alta carga inerte que limita su densidad energética.
+	
+	\subsection{Análisis Económico Comparativo}
+	La Tabla \ref{tab:economia_comparativa} normaliza todas las biomasas a base energética (COP/GJ) para comparación económica directa, revelando variaciones significativas en costo-efectividad entre categorías de biomasa.
+
+	\tabsize
+	\setlength{\tabcolsep}{4pt} % Espaciado reducido para máximo aprovechamiento
+	\renewcommand{\arraystretch}{1.0} % Espaciado normal entre filas
+
+	% Subtabla A: Rendimientos y Energía
+	\begin{longtable}{@{}p{0.26\textwidth}@{\hspace{0.02\textwidth}}p{0.26\textwidth}@{\hspace{0.02\textwidth}}p{0.26\textwidth}@{\hspace{0.02\textwidth}}p{0.20\textwidth}@{}}
+	\caption{Rendimientos y Características Energéticas por Hectárea}
+	\label{tab:rendimientos_energia} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Rend. Anual [t/ha/año]} & \textbf{PCS [BTU/kg]} & \textbf{Rend. Energ. [GJ/ha/año]} \\
+	\midrule
+	\endfirsthead
+
+	\multicolumn{4}{c}
+	{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Rend. Anual [t/ha/año]} & \textbf{PCS [BTU/kg]} & \textbf{Rend. Energ. [GJ/ha/año]} \\
+	\midrule
+	\endhead
+
+	\midrule
+	\multicolumn{4}{r}{\textit{Continúa en la siguiente página}} \\
+	\endfoot
+
+	\bottomrule
+	\endlastfoot
+
+	Pino & 8.0 & 19,525 & 164.8 \\
+	\hline
+	Eucalipto & 20.0 & 19,251 & 406.2 \\
+	\hline
+	Acacia & 17.0 & 18,616 & 316.5 \\
+	\hline
+	Bagazo & 13.5 & 15,639 & 222.8 \\
+	\hline
+	Pasto Gigante & 30.0 & 17,250 & 546.0 \\
+	\hline
+	Maíz (rastrojo) & 11.0 & 17,061 & 187.0 \\
+	\hline
+	Soya (rastrojo) & 1.2 & 16,587 & 20.9 \\
+	\hline
+	Cáñamo & 14.0 & 17,535 & 259.0 \\
+	\hline
+	Yarumo & 5.75 & 17,801 & 102.3 \\
+	\hline
+	Balso & 4.00 & 17,623 & 71.2 \\
+	\hline
+	Caña Brava & 25.0 & 17,550 & 464.6 \\
+	\hline
+	Cascarilla de Arroz & 1.8 & 13,460 & 25.7 \\
+	\end{longtable}
+
+	\vspace{0.5cm}
+
+	% Subtabla B: Análisis Económico
+	\begin{longtable}{@{}p{0.32\textwidth}@{\hspace{0.03\textwidth}}p{0.36\textwidth}@{\hspace{0.03\textwidth}}p{0.28\textwidth}@{}}
+	\caption{Análisis Económico Comparativo por Base Energética}
+	\label{tab:economia_comparativa} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Costo [COP/t seca]} & \textbf{Costo Energético [COP/GJ]} \\
+	\midrule
+	\endfirsthead
+
+	\multicolumn{3}{c}
+	{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+	\toprule
+	\textbf{Biomasa} & \textbf{Costo [COP/t seca]} & \textbf{Costo Energético [COP/GJ]} \\
+	\midrule
+	\endhead
+
+	\midrule
+	\multicolumn{3}{r}{\textit{Continúa en la siguiente página}} \\
+	\endfoot
+
+	\bottomrule
+	\endlastfoot
+
+	Pino & 601,643 & 29,206 \\
+	\hline
+	Eucalipto & 601,643 & 29,625 \\
+	\hline
+	Acacia & 601,643 & 32,315 \\
+	\hline
+	Bagazo & 256,000 & 15,515 \\
+	\hline
+	Pasto Gigante & 200,000 & 11,594 \\
+	\hline
+	Maíz (rastrojo) & 176,471 & 10,381 \\
+	\hline
+	Soya (rastrojo) & 176,471 & 10,639 \\
+	\hline
+	Cáñamo & 220,000 & 11,892 \\
+	\hline
+	Yarumo & 133,333 & 7,489 \\
+	\hline
+	Balso & 142,857 & 8,105 \\
+	\hline
+	Caña Brava & 64,286 & 4,328 \\
+	\hline
+	Cascarilla de Arroz & 90,909 & 6,757 \\
+	\end{longtable}
+
+	\section{Análisis de Resultados}
+
+	\subsection{Implicaciones Estratégicas para Selección de Biomasa}
+	El análisis integral revela que la selección óptima de biomasa depende críticamente de la escala del proyecto, ubicación y enfoque tecnológico, más que de parámetros económicos o técnicos singulares. Los datos demuestran que ningún tipo de biomasa domina en todos los criterios de evaluación, necesitando análisis específicos de proyecto que incorporen múltiples factores.
+
+	\subsection{Tecnologías de Conversión Energética Específicas}
+La selección de tecnología de conversión debe sintonizarse con las propiedades únicas de cada biomasa. El análisis técnico revela requerimientos específicos para las nuevas biomasas estudiadas.
+
+\textbf{Cascarilla de Arroz - Lecho Fluidizado (FBC):} La tecnología de lecho fluidizado (burbujeante o circulante) es el estándar de oro técnico para la cascarilla de arroz. El mecanismo permite operación a temperaturas uniformes de 800-850°C, cruciales para mantenerse por debajo del punto de fusión de la sílice (1450-1500°C) y evitar aglomerados vitrificados. La alta transferencia de calor del lecho permite una eficiencia de combustión del carbono superior al 95\%, mientras la fricción constante de la arena desgasta la capa de sílice carbonizada que se forma alrededor de la partícula, maximizando la conversión energética.
+
+\textbf{Caña Brava - Parrillas Móviles y Gasificación:} Para la caña brava (Gynerium sagittatum), especialmente densificada o astillada, las calderas de parrilla móvil son viables y más económicas que los lechos fluidizados. La caña brava quema con llama larga debido a sus altos volátiles (70-75\%), requiriendo un volumen de hogar suficiente y inyección de aire secundario turbulenta. Para proyectos de electrificación rural descentralizada, la gasificación en reactores downdraft es excelente opción, especialmente con pellets que tienen durabilidad mecánica superior al 97\%.
+
+\subsection{Estudios de Caso Colombianos Validados}
+La experiencia práctica en Colombia demuestra la viabilidad comercial de ambas biomasas en aplicaciones específicas.
+
+\textbf{Hato Corozal (Casanare) - Modelo Caña Brava:} El municipio de Hato Corozal implementa un proyecto innovador que integra el cultivo de Gynerium sagittatum con generación de biomasa para electrificar un internado y viviendas rurales en la vereda Santa Bárbara. Este modelo socio-técnico no solo genera electrones sino desarrollo local, creando empleo agrícola y sustituyendo diésel costoso. La planta opera en isla o conectada a microrred, aprovechando la capacidad de rebrote de la planta para suministro sostenible a 20-30 años.
+
+\textbf{Molinos Federal (Tolima) - Gasificación Industrial:} Este caso de éxito demuestra la viabilidad de gasificación de cascarilla a escala industrial (1.8 GWh/año). El syngas alimenta motores de combustión interna para cogeneración en la planta arrocera. El principal reto es la limpieza del gas: alquitranes y sílice volatilizada pueden destruir motores si no se filtran rigurosamente. Este proyecto ha eliminado prácticamente los vertederos de cascarilla en zonas aledañas y reducido la huella de carbono del arroz procesado.
+
+\subsection{Papel Crítico del Manejo de Humedad}
+	El contenido de humedad emerge como el parámetro más influyente que determina la utilidad práctica y viabilidad económica de la biomasa. El análisis demuestra penalizaciones energéticas severas para materiales de alta humedad, con el pasto gigante perdiendo 85\% de su valor energético debido a pérdidas relacionadas con humedad durante la combustión.
+
+	\subsection{Desarrollo de Cadena de Suministro como Factor Crítico de Éxito}
+	El análisis revela diferencias fundamentales en madurez de cadena de suministro entre categorías de biomasa, con implicaciones directas para riesgo de proyecto y cronogramas de desarrollo. La biomasa forestal se beneficia de cadenas de suministro comerciales establecidas, productos estandarizados y mecanismos de precios transparentes.
+
+	\subsection{Biomasas Nativas y Pioneras: Análisis Específico}
+	La inclusión de especies nativas como el yarumo (Cecropia) y el balso (Ochroma) revela características distintivas que demandan consideraciones específicas para su aprovechamiento energético.
+
+	\textbf{Yarumo (Cecropia):} Especie pionera con densidad media-baja (0.33-0.42 g/cm\textsuperscript{3}) y abundancia en rastrojos y zonas de regeneración natural. Presenta un poder calorífico competitivo (17,801 BTU/kg en base seca) con costos energéticos favorables (7,489 COP/GJ), superando a muchas biomasas convencionales en eficiencia económica. Absorbe minerales con facilidad, lo que eleva el contenido de cenizas hasta 3.8\% y, junto con el nitrógeno (0.7\%), exige controles de NOx y manejo de escorias para evitar incrustaciones. Su viabilidad es óptima para calderas rurales robustas; no es adecuada para tecnologías de alta eficiencia sensibles a variabilidad de cenizas.
+
+	\textbf{Balso (Ochroma):} Presenta una paradoja técnica notable: poder calorífico elevado comparable al pino (17,623 BTU/kg) pero con una densidad extremadamente baja (0.15 g/cm\textsuperscript{3}). Esta característica determina limitaciones logísticas críticas: transportar balso es ineficiente en términos volumétricos, donde un camión con capacidad para 10 toneladas transportaría apenas 1.5 toneladas de carga real. Su uso se restringe estrictamente a aplicaciones de autoconsumo en el sitio de generación, siendo inviable para transporte a distancias considerables. Los costos energéticos son competitivos (8,105 COP/GJ), pero el límite volumétrico vuelve prohibitivo cualquier esquema que implique distribución.
+
+\subsection{Nuevas Biomasas Agroindustriales: Caña Brava y Cascarilla de Arroz}
+La incorporación de la caña brava y la cascarilla de arroz representa una expansión significativa del panorama de biomasas disponibles en Colombia, abarcando ecosistemas acuáticos y residuos de cerealeras con potencial energético comprobado.
+
+\textbf{Caña Brava (Gynerium sagittatum):} Especie gramínea nativa de 4-6 metros de altura con hábito cespitoso y hojas dispuestas en forma de abanico en el ápice. Especie pionera en sucesiones ribereñas, adaptada a regímenes de inundación períódica con sistema rizomatoso denso excelente para control de erosión. Como cultivo perenne, una plantación puede cosecharse durante 15-20 años sin resiembra, reduciendo drásticamente la huella de carbono comparado con cultivos anuales. Destaca por su productividad excepcional (20-40 t/ha/año) y sus costos energéticos muy competitivos (4,328 COP/GJ), posicionándose entre las biomasas más económicas del estudio. Su poder calorífico superior (17,550 BTU/kg base seca) se compensa con alta disponibilidad y mínima competencia por uso del suelo, pues prospera en suelos marginales, inundables o contaminados donde cultivos alimentarios fracasan. Presenta alta volatilidad (70-75\%) y carbono fijo (18-22\%), con lignina 11-20\% que actúa como aglomerante natural durante pelletización, alcanzando durabilidad mecánica superior al 97\%. Contenido de humedad cosecha >50\% reduce a 8-10\% en pellets manufacturados. Químicamente presenta composición balanceada (C=47.2\%, O=46.2\%) con bajo contenido de nitrógeno (0.6\%) y azufre (0.1\%). Adicionalmente, demuestra capacidad de fitorremediación al absorber metales pesados como mercurio, abriendo oportunidades para remediación de suelos degradados por minería ilegal.
+
+\textbf{Cascarilla de Arroz:} Residuo agroindustrial con generación de ~200 kg por cada tonelada de arroz paddy procesada, concentrada en puntos focales (molinos) que eliminan dispersión geográfica típica de otros residuos agrícolas. Caracterizada por su estructura física única: forma cóncava-convexa genera densidad aparente extremadamente baja (100-150 kg/m³ a granel), encareciendo transporte y exigiendo sistemas de alimentación voluminosos. Al salir del molino presenta humedad de equilibrio 9-12\% (termodinámicamente favorable), donde cada 10\% adicional de humedad penaliza severamente el PCI. Su poder calorífico moderado (~13,500 BTU/kg PCI húmedo) requiere aproximadamente 3 toneladas para igualar energía de 1 tonelada de fuel oil, imponiendo penalización logística severa si transporte supera 30-50 km. La cascarilla es única en el reino vegetal por su composición de cenizas: 90-97\% de SiO$_2$ con punto de fusión 1450-1500°C y bajo K$_2$O (~1.6%), manteniendo alto punto de fusión pero con índice de álcali 0.50 kg/GJ sugiriendo alto riesgo de fouling en superficies convectivas. Análisis próximo revela materia volátil 60-65\%, carbono fijo 15-17\%, cenizas 13-22\%, con densidad energética baja que requiere compactación para viabilidad comercial. Su valor como subproducto incluye ceniza rica en sílice amorfa como puzolana de alta calidad para concreto, convirtiendo problema de disposición en ingreso adicional.
+
+	\section{Conclusiones}
+
+	Este análisis tecno-económico integral proporciona datos esenciales para el desarrollo de proyectos de energía de biomasa en Colombia, revelando variación significativa en características y economías entre doce tipos clave de biomasa: especies forestales comerciales (pino, eucalipto, acacia), residuos agroindustriales estratégicos (bagazo de caña, rastrojos de maíz y soya, cascarilla de arroz), cultivos energéticos dedicados (pasto gigante, cáñamo industrial) y especies nativas emergentes (yarumo, balso, caña brava). La base de datos estandarizada permite comparación directa y toma de decisiones informada para desarrolladores de proyectos, inversionistas y formuladores de políticas.
+
+	Hallazgos clave incluyen: (1) Los residuos agrícolas y biomasas nativas ofrecen las economías energéticas más atractivas con costos 60-75\% por debajo de biomasa forestal comercial, pero requieren inversión en desarrollo de cadena de suministro; (2) El contenido de humedad es el parámetro crítico que determina la utilidad práctica de biomasa, con materiales de alta humedad requiriendo preprocesamiento o adaptación tecnológica; (3) Los cultivos energéticos dedicados proporcionan la mayor productividad por hectárea pero enfrentan presiones de costos de producción y competencia por uso del suelo; (4) La biomasa forestal comercial ofrece ventajas técnicas pero enfrenta competencia del mercado de exportación afectando precios domésticos; (5) Las especies nativas pioneras como el yarumo mantienen costos energéticos competitivos (7,489 COP/GJ) pero su contenido de cenizas (hasta 3.8\%) y N = 0.7\% exige manejo de escorias y control de NOx; (6) El balso es energéticamente viable pero su densidad de 0.15 g/cm\textsuperscript{3} limita la carga útil (~1.5 t en camión de 10 t), por lo que solo es práctico en esquemas de autoconsumo local; (7) La caña brava emerge como la biomasa más económica del estudio (4,328 COP/GJ) con alta productividad (25 t/ha/año) y mínima competencia por uso del suelo al ocupar ecosistemas ribereños marginales, ideal para proyectos rurales con acceso a corrientes de agua; (8) La cascarilla de arroz ofrece ventajas logísticas por su concentración en plantas procesadoras con costos energéticos competitivos (6,757 COP/GJ), pero requiere tecnologías especializadas para manejar su alto contenido de sílice y cenizas (15-20\%).
+
+	Las recomendaciones estratégicas enfatizan selección de biomasa específica por ubicación basada en recursos e infraestructura disponibles. Los proyectos en regiones productoras de azúcar deben priorizar integración de bagazo, mientras que áreas cerealeras ofrecen oportunidades de rastrojo de maíz. Los proyectos de biomasa forestal requieren posicionamiento competitivo contra mercados de exportación y acuerdos de suministro a largo plazo. Para proyectos rurales con calderas robustas, el yarumo es una opción económica siempre que se dimensionen sistemas de manejo de cenizas y control de NOx. El balso debe limitarse estrictamente a aplicaciones de autoconsumo en el sitio de generación; cualquier esquema que contemple transporte lo vuelve inviable.
+	
+	\section{Recomendaciones}
+
+	\subsection{Recomendaciones para Desarrollo de Proyectos}
+	Se recomienda selección de biomasa específica por ubicación basada en recursos disponibles y infraestructura. Los grandes consumidores industriales situados en el Valle del Cauca deben priorizar negociación de acuerdos de suministro de bagazo a largo plazo con ingenios cercanos. Los proyectos en regiones cerealeras como Córdoba o Meta deben centrar su modelo de negocio en crear cadenas de suministro para recolección de rastrojo de maíz.
+
+	\subsection{Recomendaciones Específicas para Biomasas Nativas}
+	\textbf{Yarumo (Cecropia):} Recomendado para proyectos rurales y comunitarios con calderas robustas que puedan tolerar cenizas elevadas (hasta 3.8\%). Priorizar esquemas donde la biomasa se genere localmente y el transporte sea mínimo. Incorporar manejo de cenizas y control de NOx (N = 0.7\%) para mitigar incrustaciones y emisiones.
+
+	\textbf{Balso (Ochroma):} Su uso debe restringirse exclusivamente a autoconsumo en el sitio de generación (aserraderos, industrias de procesamiento de madera). La densidad de 0.15 g/cm\textsuperscript{3} limita la carga útil a ~1.5 toneladas por camión de 10 toneladas, volviendo prohibitivo cualquier transporte comercial. Los proyectos deben evaluar la viabilidad económica considerando que la logística anula sus ventajas energéticas.
+
+\subsection{Recomendaciones Específicas para Nuevas Biomasas Agroindustriales}
+\textbf{Caña Brava (Gynerium sagittatum):} Recomendada para proyectos ribereños y comunidades rurales con acceso a corrientes de agua en regiones tropicales. Priorizar esquemas de manejo sostenible que eviten impactos en ecosistemas acuáticos. Su bajo costo energético (4,328 COP/GJ) y alta productividad (25 t/ha/año) la hacen ideal para proyectos de autogeneración rural y calderas comunitarias. Implementar planes de cosecha rotativa para garantizar regeneración natural y sostenibilidad del recurso.
+
+\textbf{Cascarilla de Arroz:} Recomendada para proyectos de cogeneración en plantas arroceras y complejos agroindustriales en zonas arroceras (Meta, Tolima, Huila, Córdoba). Su disponibilidad concentrada reduce costos logísticos significativamente. Es crucial incorporar tecnologías adecuadas para manejo de cenizas silíceas (15-20\%) y considerar valorización de subproductos como sílice activa o materiales cerámicos. Ideal para calderas diseñadas específicamente para residuos de arroz con sistemas robustos de manejo de escorias y control de abrasión.
+
+	\subsection{Consideraciones de Tecnología y Procesamiento}
+	Los proyectos que requieren alta densidad energética y tienen acceso a capital para preprocesamiento pueden considerar cultivos energéticos, pero solo si pueden asegurar uso del suelo a largo plazo. Los materiales de alta humedad (pasto gigante, bagazo) pueden ser mejor emparejados con procesos de conversión bioquímica incluyendo digestión anaeróbica, donde el contenido de humedad es beneficioso en lugar de perjudicial.
+
+	\subsection{Desarrollo de Mercado e Implicaciones de Política}
+	El potencial significativo demostrado para desarrollo de energía de biomasa en Colombia requiere marcos de desarrollo de mercado coordinado y políticas de apoyo. Las ventajas económicas demostradas por residuos agrícolas y cultivos energéticos podrían apoyar desarrollo competitivo de energía renovable con mecanismos de mercado apropiados.
+	
+	% ===================== BIBLIOGRAFÍA =====================
+	\begin{thebibliography}{00}
+		\bibitem{garcia2024} García-Pérez, M., Rojas-González, A., López-Martínez, C. (2024). Characterization of Colombian forest biomass for energy applications: A comprehensive analysis. \textit{Applied Sciences}, 14(5), 1851.
+		\bibitem{fedemaderas2025} Fedemaderas. (2025). \textit{Estadísticas de Producción y Comercialización de Biomasa Forestal}. Federación Nacional de Industriales de la Madera, Bogotá.
+		\bibitem{restrepo2009} Restrepo, G., et al. (2009). \textit{Propiedades físicas de la madera de Pinus patula}. Universidad Nacional de Colombia.
+		\bibitem{kearney2007} Kearney, S.P., Larson, P.R., Robichaux, M. (2007). Growth characteristics of \textit{Eucalyptus globulus} under intensive management. \textit{Forests}, 16(4), 702.
+		\bibitem{swain2022} Swain, P.K., Das, L.M., Naik, S.N. (2022). Biomass characterization of \textit{Acacia dealbata} for energy applications. \textit{Renewable Energy}, 185, 308-324.
+		\bibitem{tauro2024} Tauro, R., García, F., Fratila, D. (2024). Sugar cane bagasse gasification: Thermal and economic analysis. \textit{AIMS Energy}, 12(4), 823-847.
+		\bibitem{lozada2015} Lozada Bernal, J. (2015). \textit{Evaluación del potencial energético del pasto Maralfalfa como cultivo energético}. Universidad de Buenos Aires.
+		\bibitem{lopez2022} López-Guerrero, M.G., Zavala-García, F. (2022). Potential of \textit{Pennisetum purpureum} for bioenergy production. \textit{Biomass and Bioenergy}, 159, 106386.
+		\bibitem{garcia2017} García-Tejero, I.F., Durán-Zuazo, V.H. (2017). Biomass characterization of corn residues in Colombian systems. \textit{Rev. Fac. Nal. Agr. Medellín}, 70(2), 8179-8188.
+		\bibitem{dane2005} DANE. (2005). \textit{Encuesta Nacional de Maíz Tecnificado}. Departamento Administrativo Nacional de Estadística.
+		\bibitem{idowu2017} Idowu, I., Ravi, K., Flora, G. (2017). Physical and thermal properties of soybean residue for energy applications. \textit{Industrial Crops and Products}, 111, 103-111.
+		\bibitem{lang2014} Lang, B. (2014). Pyrolysis temperature effects on soybean stover derived bio-char properties. \textit{Scientific Research Publishing}, 5, 339-349.
+		\bibitem{cavalaglio2020} Cavalaglio, G., Coccia, V., Cotana, F. (2020). Energy characterization of hemp biomass residues: Pellet production assessment. \textit{Energies}, 13(15), 3988.
+		\bibitem{amaducci2024} Amaducci, S., Facciotto, G., Bergante, S. (2024). Biomass production and energy balance of hemp on marginal soils. \textit{GCB Bioenergy}, 16(2), e13115.
+		\bibitem{upme2019} UPME. (2019). \textit{Plan Energético Nacional 2020-2050}. Unidad de Planeación Minero Energética, Bogotá.
+		\bibitem{asocana2025} Asocaña. (2025). \textit{Informe Estadístico: Industria Azucarera Colombiana}. Asociación de Cultivadores de Caña de Azúcar, Cali.
+		\bibitem{benitez2013} Benítez, J., et al. (2013). Densidad y propiedades físicas de maderas nativas colombianas. \textit{Revista Colombiana de Maderas}, 8(2), 45-62.
+		\bibitem{sinchi2022} SINCHI. (2022). \textit{Caracterización energética de biomasas de la Amazonía colombiana}. Instituto Amazónico de Investigaciones Científicas, Bogotá.
+		\bibitem{alvarez2012} Álvarez, M., et al. (2012). Propiedades térmicas de especies forestales pioneras en Colombia. \textit{Biomass and Energy}, 15(3), 234-248.
+		\bibitem{usda2018} USDA Forest Service. (2018). \textit{Wood Handbook: Wood as an Engineering Material}. Forest Products Laboratory, Madison, WI.
+		\bibitem{itto1995} ITTO. (1995). \textit{Tropical Timber Resource Assessment}. International Tropical Timber Organization, Yokohama.
+		\bibitem{francis1991} Francis, J.K. (1991). \textit{Wood density of tropical tree species}. USDA Forest Service, Southern Forest Experiment Station.
+		\bibitem{kollmann1959} Kollmann, F. (1959). \textit{Tecnología de la Madera}. Editorial Labor, Barcelona.
+		\bibitem{jaramillo2021} Jaramillo, A., et al. (2021). Caracterización energética de Caña Brava (\textit{Gynerium sagittatum}) para aplicaciones bioenergéticas en Colombia. \textit{Biomass and Bioenergy}, 148, 106012.
+		\bibitem{fedebiocombustibles2023} Fedebiocombustibles. (2023). \textit{Catálogo de Biomasas No Convencionales de Colombia}. Federación Nacional de Biocombustibles, Bogotá.
+		\bibitem{garcia2022} García-López, S., et al. (2022). Potencial de especies gramíneas nativas para producción de biomasa energética. \textit{Revista Latinoamericana de Biocombustibles}, 12(1), 45-67.
+		\bibitem{rodriguez2020} Rodríguez, M., et al. (2020). Aprovechamiento energético de cascarilla de arroz en sistemas de cogeneración. \textit{Ingeniería y Competitividad}, 22(2), 123-138.
+		\bibitem{minagricultura2023} MinAgricultura. (2023). \textit{Anuario Estadístico del Sector Arrocero Colombiano}. Ministerio de Agricultura y Desarrollo Rural, Bogotá.
+		\bibitem{unal2019} Universidad Nacional de Colombia. (2019). \textit{Caracterización de residuos agrícolas para aplicaciones energéticas}. Facultad de Ingeniería, Bogotá.
+		\bibitem{tenorio2015} Tenorio, C., et al. (2015). Quality of Pellets Made from Agricultural and Forestry Crops in Costa Rican Tropical Climates. \textit{Revista Tecnológica}, 25(3), 45-62.
+		\bibitem{castillo2021} Castillo, R., et al. (2021). Production and quality analysis of pellets manufactured from five potential energy crops in the Northern Region of Costa Rica. \textit{Biomass Conversion and Biorefinery}, 11(4), 1001-1015.
+		\bibitem{ortiz2019} Ortiz, J., et al. (2019). Caracterización de Cascarilla de Café y Arroz para aplicaciones energéticas. \textit{Revista de Energías Renovables}, 23(2), 156-178.
+		\bibitem{molina2019} Molina, P., et al. (2019). Gasificación de cascarilla de arroz en Colombia: Estudio de caso Molinos Federal. \textit{Ingeniería y Desarrollo}, 37(1), 89-104.
+		\bibitem{sanchez2022} Sánchez, L., et al. (2022). Uso sostenible de la cascarilla de arroz para productos de valor añadido. \textit{Journal of Cleaner Production}, 345, 131097.
+		\bibitem{torres2020} Torres, M., et al. (2020). Biomasa, opción energética a la que le apuesta Hato Corozal. \textit{La Voz de Yopal}, Casanare Report, 15(3), 12-18.
+	\end{thebibliography}
+	
+	% ===================== ANEXOS =====================
+	\appendix
+	\section{Conversiones y Fórmulas Utilizadas}
+	\label{appendix:conversions}
+
+	\subsection{Conversiones de Unidades}
+	\textbf{Conversión de Poder Calórico:} 1 MJ/kg = 947.817 BTU/kg
+
+	\textbf{Conversión de Moneda:} 1 USD = 3,908.12 COP (TRM al 29/09/2025)
+
+	\subsection{Fórmulas de Cálculo}
+	\textbf{Cálculo del Poder Calórico Superior Húmedo (PCH):}
+	\begin{equation}
+	PCH_{húmedo} [MJ/kg] = PCS_{seco} \times \left(1 - \frac{\% Humedad}{100}\right) - 2.44 \times \left(\frac{\% Humedad}{100}\right)
+	\end{equation}
+	Donde 2.44 MJ/kg es el calor latente de vaporización del agua.
+
+	\textbf{Cálculo del Precio por kg en Base Seca:}
+	\begin{equation}
+	Precio_{seco} [COP/kg] = \frac{Precio_{húmedo}}{1000 \times \left(1 - \frac{\% Humedad}{100}\right)}
+	\end{equation}
+
+	\textbf{Cálculo del Costo de Energía:}
+	\begin{equation}
+	Costo_{energía} [COP/GJ] = \frac{Precio_{seco} [COP/tonelada]}{PCS_{seco} [GJ/tonelada]}
+	\end{equation}
+
+	\section{Referencias Consolidadas por Categoría}
+	\label{appendix:references}
+
+	\subsection{Biomasa Forestal}
+	\begin{itemize}
+		\item García-Pérez et al. (2024) - Caracterización energética especies forestales
+		\item Fedemaderas (2025) - Estadísticas comerciales y precios
+		\item Restrepo et al. (2009) - Propiedades físicas Pinus patula
+	\end{itemize}
+
+	\subsection{Residuos Agroindustriales}
+	\begin{itemize}
+		\item Tauro et al. (2024) - Análisis térmico bagazo de caña
+		\item García-Tejero et al. (2017) - Caracterización rastrojo de maíz
+		\item Idowu et al. (2017) - Propiedades rastrojo de soya
+	\end{itemize}
+
+	\subsection{Cultivos Energéticos}
+	\begin{itemize}
+		\item Lozada Bernal (2015) - Potencial energético pasto Maralfalfa
+		\item Cavalaglio et al. (2020) - Caracterización energética cáñamo
+		\item López-Guerrero et al. (2022) - Pennisetum purpureum para bioenergía
+	\end{itemize}
+
+	\subsection{Biomasas Nativas y Pioneras}
+	\begin{itemize}
+		\item Benítez et al. (2013) - Densidad y propiedades maderas nativas
+		\item Álvarez et al. (2012) - Propiedades térmicas especies pioneras
+		\item SINCHI (2022) - Caracterización energética biomasa amazónica
+		\item Francis (1991) - Densidad madera especies tropicales
+		\item USDA Forest Service (2018) - Manual de propiedades de la madera
+		\item Kollmann (1959) - Tecnología de la madera clásica
+	\end{itemize}
+
+	\section{Contactos Institucionales Clave en Colombia}
+	\label{appendix:contacts}
+
+	\subsection{Entidades Gubernamentales}
+	\begin{itemize}
+		\item \textbf{Unidad de Planeación Minero Energética (UPME):} Planificación energética nacional
+		\item \textbf{DANE:} Estadísticas agropecuarias y rendimientos de cultivos
+		\item \textbf{Agrosavia:} Investigación agropecuaria y caracterización de cultivos
+		\item \textbf{SINCHI:} Investigación científica en Amazonía y caracterización de biomasas nativas
+	\end{itemize}
+
+	\subsection{Gremios Sectoriales}
+	\begin{itemize}
+		\item \textbf{Fedemaderas:} Sector forestal y precios de biomasa leñosa
+		\item \textbf{Asocaña:} Sector azucarero y disponibilidad de bagazo
+		\item \textbf{Fenalce:} Productores de cereales y disponibilidad de residuos
+	\end{itemize}
+	
+\end{document}
+
